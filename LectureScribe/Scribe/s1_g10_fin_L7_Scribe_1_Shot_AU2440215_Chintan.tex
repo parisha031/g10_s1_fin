@@ -1,0 +1,221 @@
+\documentclass[12pt]{article}
+
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+\onehalfspacing
+\sloppy
+
+\begin{document}
+
+\begin{center}
+\textbf{Lecture 7: Expectation, CDFs, PDFs and Problem Solving}
+\end{center}
+
+Course: CSE400 – Fundamentals of Probability in Computing
+
+Instructor: Dhaval Patel, PhD
+
+Date: January 27, 2025
+
+L7\_S1\_A\_Revised
+
+%====================================================
+\section{The Cumulative Distribution Function (CDF)}
+
+\subsection{Definition and Notation}
+
+\textbf{Definition:}
+
+The cumulative distribution function (CDF) of a random variable $X$ is defined as
+\[
+F_X(x) = \Pr(X \le x), \quad -\infty < x < \infty.
+\]
+
+Most of the information about the random experiment described by the random variable $X$ is determined by the behavior of $F_X(x)$.
+
+%----------------------------------------------------
+\subsection{Properties of the CDF}
+
+For any random variable $X$, the CDF $F_X(x)$ satisfies:
+
+\textbf{Bounds:}
+\[
+0 \le F_X(x) \le 1
+\]
+
+\textbf{Limits at infinity:}
+\[
+F_X(-\infty) = 0, \quad F_X(\infty) = 1
+\]
+
+\textbf{Monotonicity:}
+
+For $x_1 < x_2$,
+\[
+F_X(x_1) \le F_X(x_2)
+\]
+
+\textbf{Probability over an interval:}
+
+For $x_1 < x_2$,
+\[
+\Pr(x_1 < X \le x_2) = F_X(x_2) - F_X(x_1)
+\]
+
+%----------------------------------------------------
+\subsection{Worked Example 1: Validity of a CDF}
+
+\textbf{Problem:}
+
+Find which of the following functions are valid CDFs.
+
+\[
+F_X(x) = \frac{1}{2} + \frac{1}{\pi}\tan^{-1}(x)
+\]
+
+\[
+F_X(x) = [1 - e^{-x}]u(x)
+\]
+
+\[
+F_X(x) = e^{-x^2}
+\]
+
+\[
+F_X(x) = x^2 u(x)
+\]
+
+\textbf{Result (as indicated in lecture):}
+
+\begin{itemize}
+    \item $\dfrac{1}{2} + \dfrac{1}{\pi}\tan^{-1}(x)$: Valid CDF
+    \item $(1 - e^{-x})u(x)$: Valid CDF
+    \item $e^{-x^2}$: Not a valid CDF
+    \item $x^2 u(x)$: Not a valid CDF
+\end{itemize}
+
+%----------------------------------------------------
+\subsection{Worked Example 2: Probability Computation Using a Given CDF}
+
+\textbf{Given:}
+
+A random variable has CDF
+\[
+F_X(x) = (1 - e^{-x})u(x)
+\]
+
+\textbf{Find:}
+
+\[
+\Pr(X > 5)
+\]
+
+\textbf{Solution:}
+\[
+\Pr(X > 5) = 1 - \Pr(X \le 5) = 1 - F_X(5) = e^{-5}
+\]
+
+\[
+\Pr(X < 5)
+\]
+
+\textbf{Solution:}
+\[
+\Pr(X < 5) = F_X(5)
+\]
+
+\[
+\Pr(3 < X < 7)
+\]
+
+\textbf{Solution:}
+\[
+\Pr(3 < X < 7) = F_X(7) - F_X(3)
+\]
+
+\[
+\Pr(X > 5 \mid X < 7)
+\]
+
+\textbf{Solution:}
+
+Let
+\[
+A = \{X > 5\}, \quad B = \{X < 7\}
+\]
+
+\[
+\Pr(X > 5 \mid X < 7) =
+\frac{\Pr(5 < X < 7)}{\Pr(X < 7)}
+=
+\frac{F_X(7) - F_X(5)}{F_X(7)}
+\]
+
+%====================================================
+\section{The Probability Density Function (PDF)}
+
+\subsection{Definition (Continuous Random Variable)}
+
+The probability density function (PDF) of a random variable $X$, evaluated at point $x$, is defined as:
+\[
+f_X(x) =
+\lim_{\epsilon \to 0}
+\frac{\Pr(x \le X < x + \epsilon)}{\epsilon}
+\]
+
+%----------------------------------------------------
+\subsection{Relationship Between PDF and CDF}
+
+For a continuous range:
+\[
+\Pr(x \le X < x + \epsilon) = F_X(x+\epsilon) - F_X(x)
+\]
+
+Substituting into the definition:
+\[
+f_X(x) =
+\lim_{\epsilon \to 0}
+\frac{F_X(x+\epsilon) - F_X(x)}{\epsilon}
+\]
+
+Hence,
+\[
+f_X(x) = \frac{dF_X(x)}{dx}
+\]
+
+%----------------------------------------------------
+\subsection{Statement of Result}
+
+The PDF of a random variable is the derivative of its CDF.
+
+Conversely, the CDF of a random variable can be expressed as the integral of its PDF.
+
+%====================================================
+\section{Expectation of Random Variables}
+
+(Expectation topics are introduced in the lecture outline; detailed derivations and examples appear in subsequent lecture material.)
+
+\subsection{Topics Introduced}
+
+\begin{itemize}
+    \item Definition of expectation of random variables
+    \item Expectation of a function of a random variable
+    \item Linear operations with expectation
+    \item $n^{\text{th}}$ moments and central moments of random variables:
+    \begin{itemize}
+        \item Variance
+        \item Skewness
+        \item Kurtosis
+    \end{itemize}
+\end{itemize}
+
+(Only the topic headings are presented in this lecture segment.)
+
+End of Lecture 7 Scribe
+
+\end{document}
