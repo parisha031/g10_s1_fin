@@ -1,0 +1,352 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{hyperref}
+
+\title{CSE400 – Fundamentals of Probability in Computing}
+\author{Lecture 7: Expectation, CDFs, PDFs and Problem Solving \\ Instructor: Dhaval Patel, PhD}
+\date{January 27, 2025}
+
+\begin{document}
+\maketitle
+
+\section*{Outline}
+
+\begin{itemize}
+    \item The Cumulative Distribution Function (CDF)
+    \begin{itemize}
+        \item Definition
+        \item Properties
+        \item Example
+    \end{itemize}
+    \item The Probability Density Function (PDF)
+    \begin{itemize}
+        \item Definition
+        \item Properties
+        \item Example
+    \end{itemize}
+    \item Expectation of Random Variables (RVs)
+    \begin{itemize}
+        \item Definition and Example
+        \item Expectation of a Function of an RV
+        \item Linear Operation with Expectation
+        \item $n$th Moments and Central Moments of RVs: Variance, Skewness, and Kurtosis
+    \end{itemize}
+\end{itemize}
+
+\section{The Cumulative Distribution Function (CDF)}
+
+\subsection{Definition}
+
+For a random variable $X$, the \textbf{CDF} is defined as:
+\[
+F_X(x) = \Pr(X \le x).
+\]
+This represents the probability that the random variable takes a value less than or equal to $x$.
+
+\subsection{Properties of the CDF}
+
+\begin{enumerate}
+    \item \textbf{Bounds:}
+    \[
+    0 \le F_X(x) \le 1.
+    \]
+
+    \item \textbf{Monotonicity:}
+    \[
+    F_X(x) \text{ is non-decreasing in } x.
+    \]
+
+    \item \textbf{Limits:}
+    \[
+    \lim_{x \to -\infty} F_X(x) = 0, \quad \lim_{x \to \infty} F_X(x) = 1.
+    \]
+
+    \item \textbf{Right-continuity:}
+    \[
+    F_X(x) = \lim_{\epsilon \to 0^+} F_X(x + \epsilon).
+    \]
+\end{enumerate}
+
+\subsection{Example (CDF)}
+
+Suppose a random variable has the CDF:
+\[
+F_X(x) = (1 - e^{-x})u(x),
+\]
+where $u(x)$ is the unit step function.
+
+Find the following:
+
+\begin{enumerate}
+    \item $\Pr(X > 5)$
+    \[
+    \Pr(X > 5) = 1 - \Pr(X \le 5) = 1 - F_X(5) = e^{-5}.
+    \]
+
+    \item $\Pr(X < 5)$
+    \[
+    \Pr(X < 5) = F_X(5) = 1 - e^{-5}.
+    \]
+
+    \item $\Pr(3 < X < 7)$
+    \[
+    \Pr(3 < X < 7) = F_X(7) - F_X(3).
+    \]
+
+    \item $\Pr(X > 5 \mid X < 7)$
+    \[
+    \Pr(X > 5 \mid X < 7) = \frac{\Pr(5 < X < 7)}{\Pr(X < 7)} = \frac{F_X(7) - F_X(5)}{F_X(7)}.
+    \]
+\end{enumerate}
+
+\section{The Probability Density Function (PDF)}
+
+\subsection{Definition}
+
+For a \textbf{continuous} random variable $X$, the \textbf{PDF} is defined as:
+\[
+f_X(x) = \frac{d}{dx} F_X(x).
+\]
+
+Conversely, the CDF can be expressed as the integral of the PDF:
+\[
+F_X(x) = \int_{-\infty}^{x} f_X(y) \, dy.
+\]
+
+\subsection{Properties of the PDF}
+
+\begin{enumerate}
+    \item \textbf{Non-negativity:}
+    \[
+    f_X(x) \ge 0 \quad \text{for all } x.
+    \]
+
+    \item \textbf{Relationship to CDF:}
+    \[
+    f_X(x) = \frac{dF_X(x)}{dx}.
+    \]
+
+    \item \textbf{Integral form of CDF:}
+    \[
+    F_X(x) = \int_{-\infty}^{x} f_X(y) \, dy.
+    \]
+
+    \item \textbf{Total probability:}
+    \[
+    \int_{-\infty}^{\infty} f_X(x) \, dx = 1.
+    \]
+
+    \item \textbf{Probability over an interval:}
+    \[
+    \Pr(a < X \le b) = \int_{a}^{b} f_X(x) \, dx.
+    \]
+\end{enumerate}
+
+\subsection{Interpretation of the PDF}
+
+The PDF at a point $x$ is defined as:
+\[
+f_X(x) = \lim_{\epsilon \to 0} \frac{\Pr(x \le X < x + \epsilon)}{\epsilon}.
+\]
+
+For a continuous range:
+\[
+\Pr(x \le X < x + \epsilon) = F_X(x + \epsilon) - F_X(x).
+\]
+
+Thus,
+\[
+f_X(x) = \lim_{\epsilon \to 0} \frac{F_X(x + \epsilon) - F_X(x)}{\epsilon} = \frac{dF_X(x)}{dx}.
+\]
+
+\subsection{Example (PDF from CDF)}
+
+If a random variable $X$ has CDF:
+\[
+F_X(x) = (1 - e^{-\lambda x})u(x),
+\]
+then its PDF is:
+\[
+f_X(x) = \frac{dF_X(x)}{dx} = \lambda e^{-\lambda x} u(x).
+\]
+
+\subsection{Example (CDF from PDF)}
+
+If a random variable has PDF:
+\[
+f_X(x) = 2x e^{-x^2} u(x),
+\]
+then its CDF is:
+\[
+F_X(x) = \int_{-\infty}^{x} f_X(y) \, dy = \int_{0}^{x} 2y e^{-y^2} \, dy = (1 - e^{-x^2})u(x).
+\]
+
+\section{Expectation of Random Variables (RVs)}
+
+\subsection{Definition}
+
+The \textbf{expectation} (or mean) of a random variable $X$, denoted $\mu_X = E[X]$, is defined as:
+
+\begin{itemize}
+    \item \textbf{For a continuous random variable (CRV):}
+    \[
+    E[X] = \int_{-\infty}^{\infty} x f_X(x) \, dx.
+    \]
+
+    \item \textbf{For a discrete random variable (DRV):}
+    \[
+    E[X] = \sum_k x_k p_X(x_k).
+    \]
+\end{itemize}
+
+\subsection{Expectation of Powers (Moments)}
+
+The $n$th raw moment of $X$ is defined as:
+
+\begin{itemize}
+    \item \textbf{CRV:}
+    \[
+    E[X^n] = \int_{-\infty}^{\infty} x^n f_X(x) \, dx.
+    \]
+
+    \item \textbf{DRV:}
+    \[
+    E[X^n] = \sum_k x_k^n p_X(x_k).
+    \]
+\end{itemize}
+
+Special cases:
+
+\begin{itemize}
+    \item $n = 0$:
+    \[
+    E[1] = 1.
+    \]
+
+    \item $n = 1$:
+    \[
+    E[X] = \mu_X.
+    \]
+
+    \item $n = 2$:
+    \[
+    E[X^2] = \int_{-\infty}^{\infty} x^2 f_X(x) \, dx \quad \text{(CRV)}.
+    \]
+\end{itemize}
+
+\section{Expectation of a Function of an RV}
+
+Let $Y = g(X)$, where $g(\cdot)$ is a deterministic (non-random) function.
+
+Then:
+
+\begin{itemize}
+    \item \textbf{CRV:}
+    \[
+    E[g(X)] = \int_{-\infty}^{\infty} g(x) f_X(x) \, dx.
+    \]
+
+    \item \textbf{DRV:}
+    \[
+    E[g(X)] = \sum_k g(x_k) p_X(x_k).
+    \]
+\end{itemize}
+
+\section{Linear Operation with Expectation}
+
+Let $Y = a + X$, where $a$ is a constant (deterministic, not random).
+
+Then:
+\[
+E[Y] = E[a + X] = a + E[X].
+\]
+
+More generally, for constants $a, b$:
+\[
+E[aX + b] = aE[X] + b.
+\]
+
+\section{Central Moments}
+
+\subsection{Definition}
+
+The $n$th central moment of a random variable $X$ is defined as:
+\[
+E[(X - \mu_X)^n].
+\]
+
+Special cases:
+
+\begin{itemize}
+    \item \textbf{Zeroth central moment ($n = 0$):}
+    \[
+    E[1] = 1.
+    \]
+
+    \item \textbf{First central moment ($n = 1$):}
+    \[
+    E[X - \mu_X] = E[X] - E[\mu_X] = \mu_X - \mu_X = 0.
+    \]
+
+    \item \textbf{Second central moment ($n = 2$):}
+    \[
+    E[(X - \mu_X)^2] = \sigma_X^2,
+    \]
+    which is the \textbf{variance} of $X$.
+\end{itemize}
+
+\subsection{Variance}
+
+The variance of $X$ is defined as:
+\[
+\sigma_X^2 = E[(X - \mu_X)^2].
+\]
+
+Using the identity:
+\[
+(a - b)^2 = a^2 + b^2 - 2ab,
+\]
+we obtain:
+\[
+\sigma_X^2 = E[X^2] - \mu_X^2.
+\]
+
+\subsection*{Important Statement}
+
+\begin{quote}
+\emph{``The lowest central moment of any real interest is the second central moment.''}
+\end{quote}
+
+\subsection{Higher-Order Central Moments}
+
+\begin{itemize}
+    \item \textbf{Third central moment:} Related to \textbf{skewness}.
+    \item \textbf{Fourth central moment:} Related to \textbf{kurtosis}.
+\end{itemize}
+
+(Definitions are introduced through the general form $E[(X - \mu_X)^n]$.)
+
+\section{Normal Distribution Reference}
+
+A continuous random variable $X$ is said to follow a \textbf{normal (Gaussian) distribution} if:
+\[
+X \sim (\mu, \sigma^2).
+\]
+
+Moments and central moments discussed above apply to this distribution as well.
+
+\section*{Summary}
+
+\begin{itemize}
+    \item The \textbf{CDF} gives cumulative probability: $F_X(x) = \Pr(X \le x)$.
+    \item The \textbf{PDF} is the derivative of the CDF: $f_X(x) = \dfrac{dF_X(x)}{dx}$.
+    \item Expectation is defined using the PDF (CRV) or PMF (DRV).
+    \item The expectation of functions, linear transformations, and moments follow standard integral/summation forms.
+    \item Central moments measure dispersion and shape, with variance as the most important (second central moment).
+\end{itemize}
+
+\end{document}
