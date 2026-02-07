@@ -1,0 +1,356 @@
+\documentclass[12pt]{article}
+
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+\onehalfspacing
+\sloppy
+
+\begin{document}
+
+\begin{center}
+\textbf{CSE400 – Fundamentals of Probability in Computing}\\
+\textbf{Lecture 3: Introduction to Probability Theory}
+\end{center}
+
+%====================================================
+\section{Lecture Information}
+
+\subsection{Course and Lecture Details}
+\begin{itemize}
+    \item Course Code: CSE400
+    \item Course Title: Fundamentals of Probability in Computing
+    \item Lecture Number: Lecture 3
+    \item Lecture Title: Introduction to Probability Theory
+    \item Instructor: Dr. Dhaval Patel, PhD
+    \item Designation: Associate Professor
+    \item Affiliation: School of Engineering and Applied Science (SEAS), Ahmedabad University, Gujarat, India
+    \item Research Lab: Machine Intelligence, Computing and xG Networks (MICxN) Research Lab
+    \item Date: January 13, 2026
+\end{itemize}
+
+
+%====================================================
+\section{Motivational Slides (As Presented)}
+
+\subsection{Quotation Slide}
+\begin{quote}
+``Good is the enemy of great. That’s why so few things become great.''\\
+— James C. Collins
+\end{quote}
+
+
+(No definitions, results, or proofs associated.)
+
+\subsection{Growth Mindset Slide}
+
+Statements shown under Growth Mindset:
+\begin{itemize}
+    \item ``Failure is an opportunity to grow''
+    \item ``I like to try new things''
+    \item ``I can learn to do anything I want''
+    \item ``Challenges help me grow''
+    \item ``My effort and attitude determine my abilities''
+    \item ``Feedback is constructive''
+    \item ``I am inspired by the success of others''
+\end{itemize}
+
+
+\subsection{Fixed vs Growth Mindset Comparison}
+
+Growth Mindset statements as above.
+
+Fixed Mindset statements:
+\begin{itemize}
+    \item ``Failure is the limit of my abilities''
+    \item ``I’m either good at it or I’m not''
+    \item ``My abilities are unchanging''
+    \item ``I don’t like to be challenged''
+    \item ``My potential is predetermined''
+    \item ``When I’m frustrated, I give up''
+    \item ``I stick to what I know''
+\end{itemize}
+
+
+(No mathematical content introduced.)
+
+%====================================================
+\section{Lecture Outline}
+
+\subsection{Outline – Part 1}
+\begin{itemize}
+    \item CSE400: General Course Information
+    \item Team
+    \item Active Learning Platform: Campuswire
+    \item Schedule
+    \item Grading
+    \item Why should we learn CSE400?
+    \item Example: Daily life conversations
+    \item Engineering Applications
+    \item Speech Recognition
+    \item System Radar System
+    \item Communication Network
+\end{itemize}
+
+
+%====================================================
+\section{CSE400: General Course Information}
+
+\subsection{Instructor Information}
+\begin{itemize}
+    \item Name: Dr. Dhaval Patel
+    \item Role: Instructor
+    \item Office: Faculty Office (Room-210)
+    \item Faculty Profile: \url{https://ahduni.edu.in/seas/people/faculty/dhaval-patel}
+    \item Personal Webpage: \url{http://profpatel.in/}
+\end{itemize}
+
+Areas of Interest:
+\begin{itemize}
+    \item xG Networks
+    \item Applied ML / DL / RL / AutoML
+    \item Intelligent Transportation Systems
+    \item Life Sciences
+    \item Behaviour Modelling using AI
+\end{itemize}
+
+Email: dhaval.patel@ahduni.edu.in
+
+
+\subsection{Teaching Assistants / Team Members}
+
+\begin{itemize}
+    \item \textbf{Deep Patel}
+    \begin{itemize}
+        \item BTech-CSE (3rd Year)
+        \item Working in RL and Pinching Antenna Systems
+        \item Email: deep.p4@ahduni.edu.in
+    \end{itemize}
+
+    \item \textbf{Prapti Patel}
+    \begin{itemize}
+        \item BTech-CSE (4th Year)
+        \item Smart Sensing Framework using Kolmogorov-Arnold Networks for Detection in 5G Environments (COMSNETS’25)
+        \item FAN-F: Fourier Analysis Network-based framework for Spectrum Sensing (CCNC’26)
+        \item Email: prapti.p@ahduni.edu.in
+    \end{itemize}
+
+    \item \textbf{Raj Koticha}
+    \begin{itemize}
+        \item BTech-CSE (4th Year)
+        \item Proactive Self-Aware Multi-Agent RL for Resource Management in NR-V2X Platooning (COMSNETS’26)
+        \item Email: raj.k1@ahduni.edu.in
+    \end{itemize}
+
+    \item \textbf{Ritu Patel}
+    \begin{itemize}
+        \item BTech-CSE (4th Year)
+        \item Intelligent Transportation System
+        \item Email: rituben.p@ahduni.edu.in
+    \end{itemize}
+
+    \item \textbf{Rushi Moliya}
+    \begin{itemize}
+        \item BTech-CSE (4th Year)
+        \item UAV Deployment Optimization (NCC 2025)
+        \item Multi-UAV 3D Deployment (arXiv 2025)
+        \item Email: rushi.m@ahduni.edu.in
+    \end{itemize}
+
+    \item \textbf{Ura Modi}
+    \begin{itemize}
+        \item BTech-CSE (3rd Year)
+        \item Pinching Antenna Systems
+        \item Email: ura.m@ahduni.edu.in
+    \end{itemize}
+\end{itemize}
+
+
+%====================================================
+\section{Active Learning and Class Discussion}
+
+\subsection{Course Website}
+\begin{itemize}
+    \item Section-1: \url{https://campuswire.com/c/G20541104/}
+    \item Section-2: \url{https://campuswire.com/c/G766840CE/}
+\end{itemize}
+
+
+\subsection{Campuswire: Purpose and Usage}
+
+Why use Campuswire?
+\begin{itemize}
+    \item Build confidence level:
+    \begin{itemize}
+        \item Participate anonymously
+        \item Post / back-channel communication during lecture
+    \end{itemize}
+    \item Collaborative and active learning:
+    \begin{itemize}
+        \item Solve difficulties with online participation
+    \end{itemize}
+    \item Feedback on lecture session:
+    \begin{itemize}
+        \item Real-time feedback
+        \item Polling
+    \end{itemize}
+    \item Personal communication:
+    \begin{itemize}
+        \item Direct message with Instructor / TAs
+    \end{itemize}
+\end{itemize}
+
+
+%====================================================
+\section{Schedule Information}
+
+\subsection{Lecture Sessions}
+
+Section-1:
+\begin{itemize}
+    \item Time: 9:30 AM – 11:00 AM
+    \item Days: Tuesday, Thursday
+    \item Location: GICT Room-136
+\end{itemize}
+
+Section-2:
+\begin{itemize}
+    \item Time: 1:00 PM – 2:30 PM
+    \item Days: Tuesday, Thursday
+    \item Location: GICT Room-137
+\end{itemize}
+
+
+\subsection{TA Hours}
+\begin{itemize}
+    \item Mode: In-person / Online
+    \item Timings: Yet to be finalized (announcement to be posted soon)
+\end{itemize}
+
+
+%====================================================
+\section{Communication with Instructor}
+
+\subsection{Discussion and Difficulty Sessions}
+\begin{itemize}
+    \item Contact hours: 24 × 7 through Campuswire
+    \item Best practice: Post queries on Campuswire
+    \item Direct messaging:
+    \begin{itemize}
+        \item Allowed for additional time
+        \item Private conversation between student and instructor
+    \end{itemize}
+    \item External engagement:
+    \begin{itemize}
+        \item UGRP-8 (2026)
+        \item Offline projects
+        \item Counseling
+    \end{itemize}
+    \item ``Cup of TEA for 10 min'': write on office email ID
+\end{itemize}
+
+
+\subsection{Important Note}
+LaTeX Tutorial and Assignment Submission Guideline (mentioned explicitly)
+
+
+%====================================================
+\section{Project Component (Introduced in Lecture)}
+
+\subsection{Project Weightage}
+Total Weightage: 30\%
+
+
+\subsection{Project Team Formation}
+Deadline:
+\begin{itemize}
+    \item January 17, 2026 (Saturday) – End of Day
+\end{itemize}
+
+
+\subsection{Project Execution Guidelines}
+\begin{itemize}
+    \item Major Milestones: M1 – M6 (6 submissions)
+    \item Concept Evolution Maps
+    \item Scribe: Process \& Decision-Making
+    \item Decision logs (Why X over Y?)
+    \item Constraints
+    \item Alternatives considered
+    \item Final decision
+    \item Evidence used
+    \item Trade-off matrices (Cost vs Performance vs Risk)
+    \item Multimodal Artifacts
+    \item Video / Audio / Visual
+    \item Question-Driven Artifacts
+    \item Collaboration \& Team Dynamics Artifacts
+    \item Deliverables: Codes, reports, videos, etc. as specified
+    \item Team assessment:
+    \begin{itemize}
+        \item Before mid-semester
+        \item After mid-semester
+    \end{itemize}
+    \item Project viva and submission: Towards end of course
+\end{itemize}
+
+L3
+
+\subsection{Milestone Breakdown}
+\begin{itemize}
+    \item M1: Team formation, area identification, background, motivation, problem formulation
+    \item M2: Mathematical modeling
+    \begin{itemize}
+        \item RV
+        \item PMF / PDF
+        \item CDF
+        \item Multivariate RVs
+        \item Joint PMF / PDF / CDF
+    \end{itemize}
+    \item M3: Coding – simulation and computation
+    \item M4: Inference – randomized algorithm selection and coding
+    \item M5: Randomized algorithms – application and comparison
+    \item M6: Derive bounds, analysis, final submission
+\end{itemize}
+
+
+%====================================================
+\section{Scribe Requirement (Explicitly Stated)}
+
+\subsection{Submission \#2 – Scribe}
+\begin{itemize}
+    \item Types:
+    \begin{itemize}
+        \item Lecture Scribes
+        \item Project Scribe
+    \end{itemize}
+    \item Lecture scribe requirements:
+    \begin{itemize}
+        \item Generated by assigned groups
+        \item Reflect lecture content
+        \item Include additional examples from foreign textbooks
+        \item Minimum 8–10 pages
+    \end{itemize}
+    \item Total submissions:
+    \begin{itemize}
+        \item 6 submissions
+        \item Bi-weekly mode
+    \end{itemize}
+    
+\end{itemize}
+
+
+%====================================================
+\section{Closing Slide}
+
+\begin{itemize}
+    \item Q \& A Session: Open Discussions
+    \item Closing: Thank you
+    \item Contact: dhaval.patel@ahduni.edu.in
+\end{itemize}
+
+
+End of Lecture 3 Scribe
+
+\end{document}
