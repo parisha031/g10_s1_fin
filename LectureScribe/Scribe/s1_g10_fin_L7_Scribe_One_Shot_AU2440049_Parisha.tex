@@ -1,0 +1,181 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\setstretch{1.2}
+
+\begin{document}
+
+\begin{center}
+\Large \textbf{CSE400 -- Lecture 7} \\
+\vspace{0.2cm}
+\normalsize Topic: Expectation, CDFs, PDFs and Problem Solving \\
+\vspace{0.2cm}
+\normalsize Lecture Scribe (Exam Reference)
+\end{center}
+
+\vspace{0.5cm}
+
+\section*{1. What the Lecture Covers}
+
+This lecture covers the following topics as outlined in the lecture slides:
+
+\begin{itemize}
+    \item Cumulative Distribution Function (CDF): definition, properties, and examples
+    \item Probability Density Function (PDF): definition, properties, and examples
+    \item Relationship between PDF and CDF
+    \item Expectation of random variables
+    \item Expectation of a function of a random variable
+    \item Linear operations with expectation
+    \item $n^{\text{th}}$ moments and central moments including variance, skewness, and kurtosis
+\end{itemize}
+
+The outline of these topics is shown on Page 2 of the lecture slides.
+
+\section*{2. Definitions and Notation}
+
+\subsection*{2.1 Random Variable}
+
+A random variable is denoted by $X$.
+
+\subsection*{2.2 Cumulative Distribution Function (CDF)}
+
+\textbf{Definition (Page 5):}  
+The cumulative distribution function (CDF) of a random variable $X$ is defined as
+\[
+F_X(x) = \Pr(X \le x), \qquad -\infty < x < \infty.
+\]
+
+It is stated (Page 6) that most of the information about the random experiment described by $X$ is determined by the behavior of $F_X(x)$.
+
+\subsection*{2.3 Probability Density Function (PDF)}
+
+For a continuous random variable $X$, the probability density function (PDF) evaluated at point $x$ is defined as (Page 17):
+\[
+f_X(x) = \lim_{\epsilon \to 0} \frac{\Pr(x \le X < x+\epsilon)}{\epsilon}.
+\]
+
+\section*{3. Properties / Results}
+
+\subsection*{3.1 Properties of the CDF}
+
+The following properties of the CDF are listed in the lecture slides (Pages 8--11):
+
+\begin{itemize}
+    \item $0 \le F_X(x) \le 1$
+    \item $F_X(-\infty) = 0$, \quad $F_X(\infty) = 1$
+    \item For $x_1 < x_2$:
+    \[
+    F_X(x_1) \le F_X(x_2)
+    \]
+    \item For $x_1 < x_2$:
+    \[
+    \Pr(x_1 < X \le x_2) = F_X(x_2) - F_X(x_1)
+    \]
+\end{itemize}
+
+\subsection*{3.2 PDF--CDF Relationship}
+
+for a continuous random variable $X$:
+\[
+\Pr(x \le X < x+\epsilon) = F_X(x+\epsilon) - F_X(x).
+\]
+
+Hence,
+\[
+f_X(x) = \lim_{\epsilon \to 0} \frac{F_X(x+\epsilon) - F_X(x)}{\epsilon}.
+\]
+
+\textbf{Result:}
+\[
+f_X(x) = \frac{dF_X(x)}{dx}.
+\]
+
+Conversely,
+\[
+F_X(x) = \int_{-\infty}^{x} f_X(t)\,dt.
+\]
+
+\section*{4. Reasoning / Derivations (as Presented in Lecture)}
+
+\subsection*{Water Tank Analogy }
+
+The lecture presents a water tank analogy with the following associations:
+
+\begin{itemize}
+    \item Height $h$ represents the value of a random variable
+    \item Volume $V(h)$ represents cumulative probability
+\end{itemize}
+
+The volume of water up to height $h$ is given as:
+\[
+V(h) = \int_{0}^{h} \pi R^2 \, dh = (\pi R^2)h.
+\]
+
+The maximum volume of the tank is:
+\[
+V(H) = \pi R^2 H.
+\]
+
+Here, $\pi R^2$ is stated to be analogous to the PDF of a uniform distribution, and the maximum volume is analogous to total probability equal to 1.
+
+\section*{5. Examples Shown in the Lecture}
+
+\subsection*{Example 1: Validity of CDFs}
+
+Determine whether the following functions are valid CDFs:
+
+\begin{itemize}
+    \item $F_X(x) = \dfrac{1}{2} + \dfrac{1}{\pi}\tan^{-1}(x)$ \hfill \textbf{Valid}
+    \item $F_X(x) = [1 - e^{-x}]\,u(x)$ \hfill \textbf{Valid}
+    \item $F_X(x) = e^{-x^2}$ \hfill \textbf{Invalid}
+    \item $F_X(x) = x^2 u(x)$ \hfill \textbf{Invalid}
+\end{itemize}
+
+\subsection*{Example 2: Probability Calculations Using CDF (Page 16)}
+
+Given:
+\[
+F_X(x) = (1 - e^{-x})u(x)
+\]
+
+The following probabilities are computed in the lecture:
+
+\[
+\Pr(X > 5) = 1 - \Pr(X \le 5) = 1 - F_X(5) = e^{-5}
+\]
+
+\[
+\Pr(X < 5) = F_X(5)
+\]
+
+\[
+\Pr(3 < X < 7) = F_X(7) - F_X(3)
+\]
+
+Conditional probability:
+\[
+\Pr(X > 5 \mid X < 7) =
+\frac{\Pr(5 < X < 7)}{\Pr(X < 7)} =
+\frac{F_X(7) - F_X(5)}{F_X(7)}.
+\]
+
+\section*{6. Expectation of Random Variables}
+
+Expectation is introduced in the lecture outline. The following items are listed in the slides:
+
+\begin{itemize}
+    \item Definition of expectation
+    \item Expectation of a function of a random variable
+    \item Linear operations with expectation
+    \item $n^{\text{th}}$ moments and central moments, including variance, skewness, and kurtosis
+\end{itemize}
+
+Detailed derivations and worked examples for these topics are indicated in subsequent slides but are not fully shown in the provided lecture pages.
+
+\vspace{0.3cm}
+\textit{All content above is directly traceable to the lecture slides. No additional steps, intuition, or interpretations have been added.}
+
+\end{document}
