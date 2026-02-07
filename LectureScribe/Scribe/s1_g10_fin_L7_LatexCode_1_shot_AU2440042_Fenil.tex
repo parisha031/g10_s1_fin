@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+\textbf{\Large Lecture 7: Expectation, CDFs, PDFs and Problem Solving}\\
+\vspace{0.2cm}
+\textbf{Course: CSE400 – Fundamentals of Probability in Computing}\\
+Instructor: Dhaval Patel, PhD\\
+Date: January 27, 2025
+\end{center}
+
+\vspace{0.4cm}
+
+\section{The Cumulative Distribution Function (CDF)}
+
+\subsection{Definitions and Notation}
+
+\textbf{Definition:}  
+The cumulative distribution function (CDF) of a random variable $X$ is defined as
+\[
+F_X(x) = \Pr(X \le x), \qquad -\infty < x < \infty
+\]
+
+Most of the information about the random experiment described by the random variable $X$ is determined by the behavior of $F_X(x)$.
+
+\subsection{Properties of the CDF}
+
+The CDF satisfies the following properties:
+\begin{enumerate}
+    \item $0 \le F_X(x) \le 1$
+    \item $F_X(-\infty) = 0$, \quad $F_X(\infty) = 1$
+    \item For $x_1 < x_2$, \quad $F_X(x_1) \le F_X(x_2)$
+    \item For $x_1 < x_2$,
+    \[
+    \Pr(x_1 < X \le x_2) = F_X(x_2) - F_X(x_1)
+    \]
+\end{enumerate}
+
+\subsection{Worked Example 1: Validity of CDFs}
+
+\textbf{Problem:}  
+Find the valid CDF(s) among the following:
+\begin{enumerate}
+    \item $F_X(x) = \dfrac{1}{\pi}\tan^{-1}(x) + \dfrac{1}{2}$
+    \item $F_X(x) = \left(1 - e^{-x}\right)u(x)$
+    \item $F_X(x) = e^{-x^2}$
+    \item $F_X(x) = x^2 u(x)$
+\end{enumerate}
+
+\textbf{Result (as marked in lecture):}
+\begin{itemize}
+    \item (1) Valid CDF \checkmark
+    \item (2) Valid CDF \checkmark
+    \item (3) Invalid CDF \ding{55}
+    \item (4) Invalid CDF \ding{55}
+\end{itemize}
+
+\subsection{Worked Example 2: Probability Computation Using CDF}
+
+\textbf{Given:}
+\[
+F_X(x) = (1 - e^{-x})u(x)
+\]
+
+\textbf{Find:}
+
+\begin{enumerate}
+    \item $\Pr(X > 5)$
+    \[
+    \Pr(X > 5) = 1 - \Pr(X \le 5) = 1 - F_X(5) = e^{-5}
+    \]
+
+    \item $\Pr(X < 5)$
+    \[
+    \Pr(X < 5) = F_X(5)
+    \]
+
+    \item $\Pr(3 < X < 7)$
+    \[
+    \Pr(3 < X < 7) = F_X(7) - F_X(3)
+    \]
+
+    \item $\Pr(X > 5 \mid X < 7)$
+    \[
+    \Pr(X > 5 \mid X < 7) =
+    \frac{\Pr(5 < X < 7)}{\Pr(X < 7)} =
+    \frac{F_X(7) - F_X(5)}{F_X(7)}
+    \]
+\end{enumerate}
+
+\section{The Probability Density Function (PDF)}
+
+\subsection{Definition and PDF--CDF Relationship}
+
+For a continuous random variable $X$, the probability density function (PDF) evaluated at point $x$ is defined as:
+\[
+f_X(x) =
+\lim_{\epsilon \to 0}
+\frac{1}{\epsilon}
+\Pr(x \le X < x + \epsilon)
+\]
+
+Recall that:
+\[
+\Pr(x \le X < x + \epsilon) = F_X(x+\epsilon) - F_X(x)
+\]
+
+Substituting:
+\[
+f_X(x) =
+\lim_{\epsilon \to 0}
+\frac{F_X(x+\epsilon) - F_X(x)}{\epsilon}
+\]
+
+Hence,
+\[
+f_X(x) = \frac{d}{dx}F_X(x)
+\]
+
+\subsection{Relationship Between PDF and CDF}
+
+The PDF of a random variable is the derivative of its CDF.
+
+The CDF of a random variable can be expressed as the integral of its PDF.
+
+\section{Expectation of Random Variables}
+
+(Slides introduce the topic; detailed derivations and examples continue in subsequent lecture material.)
+
+\subsection{Expectation and Moments (Introduced)}
+
+\begin{itemize}
+    \item Expectation of a random variable
+    \item Expectation of a function of a random variable
+    \item Linear operation with expectation
+    \item Moments and central moments:
+    \begin{itemize}
+        \item Variance
+        \item Skewness
+        \item Kurtosis
+    \end{itemize}
+\end{itemize}
+
+(Definitions and worked examples are introduced later and are not fully expanded in this lecture segment.)
+
+\vspace{0.3cm}
+\textbf{End of Lecture 7 Scribe}
+
+\end{document}

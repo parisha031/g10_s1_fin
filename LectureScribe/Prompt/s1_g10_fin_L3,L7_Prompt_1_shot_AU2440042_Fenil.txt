@@ -1,0 +1,61 @@
+Prompt file :
+You are generating a lecture scribe intended strictly as exam-oriented reference material.
+
+The lecture scribe must be a faithful, exam-ready reconstruction of what was taught in class.
+A student should be able to rely ONLY on this scribe for revision for a reading-based / closed-notes exam.
+
+Use ONLY the provided context:
+• The attached lecture slides / lecture PDF
+• Relevant textbook excerpts (if provided)
+
+Do NOT use any external knowledge.
+Do NOT invent definitions, theorems, proofs, derivations, examples, or intuition.
+Include proofs, derivations, and worked examples ONLY if they explicitly appear in the provided lecture materials.
+
+The scribe must:
+• Include definitions and notation exactly as introduced
+• Clearly state assumptions and conditions
+• Present theorem or result statements as given in the lecture
+• Write proofs or derivations step by step as presented
+• Include worked examples with all intermediate steps
+• Preserve the logical flow and ordering of the lecture
+• Maintain a formal, academic tone suitable for exam preparation
+
+The scribe must NOT:
+• Simplify or paraphrase content
+• Add explanations, intuition, or commentary
+• Add new examples or alternative methods
+• Reorganize or restructure beyond what is shown in the lecture
+
+Below is a SINGLE EXAMPLE LECTURE SCRIBE.
+This example is provided ONLY to illustrate STRUCTURE and ORGANIZATION.
+Its CONTENT is unrelated to the current lecture and must NOT be reused.
+
+––––––––––––––––––––––––––––––––––
+Example Lecture Scribe (Structure Only):
+
+1. Topic Title
+
+1.1 Definitions and Notation
+[Formal definitions, notation, and conditions as stated in lecture]
+
+1.2 Statement of the Theorem / Result
+[Exact statement of the theorem or main result]
+
+1.3 Proof / Derivation
+[Step-by-step proof or derivation exactly as presented]
+
+1.4 Worked Example
+[Problem statement]
+[Step-by-step solution]
+[Final numerical or symbolic result]
+
+––––––––––––––––––––––––––––––––––
+
+Using EXACTLY the same structure, sectioning style, and level of detail as the example above,
+generate a NEW lecture scribe for the attached lecture slides.
+
+Ensure that:
+• All content comes strictly from the provided lecture material
+• The structure mirrors the example
+• The output is complete, precise, and suitable for exam revision
