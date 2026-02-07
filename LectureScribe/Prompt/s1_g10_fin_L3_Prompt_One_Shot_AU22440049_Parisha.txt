@@ -1,0 +1,36 @@
+i have given below the example lecture scribe(which is structure only-generic and unrelated)
+Topis:Basics of Sets
+1. what the lecture covers:
+This lec discusses the idea of seta, basic notations used for seta, and simple operations that can be performed on the.
+
+2. Definitions and symbols:
+A set is a collection of distinct objects
+Sets are usually written in curly brackets
+Eg., A={1,2,3}
+
+3. Important properties:
+Two sets are equal if they contain exactly the same elements.
+The empty set is a set that contains no elements and is denoted by Φ(phi)
+
+4. Statement of result:
+For any set A, the empty et is a subset of A
+
+5. Explaination or reasoning:
+As there are no elements in the empty set, there is no element in the empty set that violates the definition of being in set A. Therefore, it is considered as a subset of every set
+
+6. Example shown in lecture:
+Let A={2,4,6}
+The empty set has no elements to compare so it is still a subset of A.
+
+Now for the lecture scribe follow the rules below strictly:
+The scribe must function as exam reference material.
+It must include definitions, notation,results, proofs, derivations, and worked examples only if they appear in the provided pdf. Do not add intuition or explanations beyond what is shown in the lecture.
+Maintain a clear flow similar to the example above:
+topic overview
+definitions and notation
+properties or results
+reasoning or proofs (if present)
+examples (if present)
+and also so not invent missing steps, simplify or reinterpret content, everything written must be traceable to the context.
+The lecture scribe made should be clear, and academic and should be written at the level pf a student preparing for exam
+based on all the instructions above prepare the lecture scribe
