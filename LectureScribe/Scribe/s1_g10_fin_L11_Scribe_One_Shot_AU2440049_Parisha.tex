@@ -1,0 +1,228 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage[a4paper, margin=1in]{geometry}
+
+\begin{document}
+
+\begin{center}
+\Large \textbf{CSE400 -- Lecture 11} \\
+\vspace{0.2cm}
+\normalsize Topic: Transformation of Random Variables \\
+\vspace{0.2cm}
+\normalsize Lecture Scribe (Exam Reference)
+\end{center}
+
+\section*{Lecture Scribe --- Transformation of Random Variables}
+
+\textbf{(CSE400 -- Fundamentals of Probability in Computing)}
+
+\subsection*{1. Topic Overview}
+
+This lecture covers:
+\begin{itemize}
+\item Transformation of random variables
+\item Functions of two random variables
+\item Illustrative derivation for the case
+\[
+Z = X + Y
+\]
+\end{itemize}
+
+The goal is to determine the PDF and CDF of transformed random variables when the distribution of $X$ is known.
+
+\subsection*{2. Definitions and Notation}
+
+\textbf{Random Variable Transformation}
+
+Let
+\[
+Y = g(X)
+\]
+where $g(\cdot)$ is a function and the PDF of $X$, $f_X(x)$, is known.
+
+New random variables can be formed such as:
+\[
+X+Y,\quad X-Y,\quad \frac{X}{Y},\quad X\cdot Y
+\]
+
+\textbf{CDF Definition}
+\[
+F_Y(y)=Pr(Y \le y)
+\]
+
+\textbf{PDF Definition}
+\[
+f_Y(y)=\frac{d}{dy}F_Y(y)
+\]
+
+\textbf{Inverse Transformation}
+
+If $Y=g(X)$ is invertible:
+\[
+X=g^{-1}(Y)
+\]
+
+\subsection*{3. Properties / Results}
+
+\textbf{Result 1 --- Monotonic Increasing Transformation}
+
+Step 1: CDF of $Y$
+\[
+F_Y(y)=Pr(Y\le y)
+=Pr(g(X)\le y)
+=Pr(X\le g^{-1}(y))
+=F_X(g^{-1}(y))
+\]
+
+Step 2: Differentiate to obtain PDF
+\[
+f_Y(y)=f_X(g^{-1}(y))\frac{d}{dy}g^{-1}(y)
+\]
+
+\textbf{Result 2 --- Monotonic Decreasing Transformation}
+
+\[
+F_Y(y)=Pr(Y\le y)
+=Pr(X\ge g^{-1}(y))
+=1-F_X(g^{-1}(y))
+\]
+
+Differentiate:
+\[
+f_Y(y)=-f_X(g^{-1}(y))\frac{d}{dy}g^{-1}(y)
+\]
+
+Final expression:
+\[
+f_Y(y)=f_X(x)\left|\frac{dy}{dx}\right|^{-1}
+\quad \text{where } x=g^{-1}(y)
+\]
+
+\textbf{Change of Limits}
+
+Limits must be changed after transformation.
+
+\subsection*{4. Reasoning / Derivation (CDF Method)}
+
+Define
+\[
+F_Y(y)=Pr(Y\le y)
+\]
+
+Substitute $Y=g(X)$:
+\[
+=Pr(g(X)\le y)
+\]
+
+Convert inequality using inverse function:
+\[
+=Pr(X\le g^{-1}(y))
+\]
+
+Express using CDF of $X$:
+\[
+=F_X(g^{-1}(y))
+\]
+
+Differentiate:
+\[
+f_Y(y)=\frac{d}{dy}F_X(g^{-1}(y))
+\]
+
+Apply chain rule:
+\[
+f_Y(y)=f_X(g^{-1}(y))\frac{d}{dy}g^{-1}(y)
+\]
+
+\subsection*{5. Worked Example --- Transformation of Single RV}
+
+Given
+\[
+X\sim Uniform(-1,1)
+\]
+
+PDF:
+\[
+f_X(x)=
+\begin{cases}
+\frac{1}{2}, & -1<x<1 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+Transformation:
+\[
+Y=\sin\left(\frac{\pi X}{2}\right)
+\]
+
+Inverse:
+\[
+x=\frac{2}{\pi}\sin^{-1}(y)
+\]
+
+Derivative:
+\[
+\frac{dx}{dy}=\frac{2}{\pi}\frac{1}{\sqrt{1-y^2}}
+\]
+
+PDF of $Y$:
+
+Using transformation formula:
+\[
+f_Y(y)=f_X(x)\left|\frac{dx}{dy}\right|
+\]
+
+Substitute $f_X(x)=\frac{1}{2}$:
+\[
+f_Y(y)=\frac{1}{2}\cdot \frac{2}{\pi}\frac{1}{\sqrt{1-y^2}}
+\]
+
+\[
+f_Y(y)=\frac{1}{\pi\sqrt{1-y^2}},\qquad -1<y<1
+\]
+
+Limits:
+\[
+x=-1 \Rightarrow y=-1,\qquad x=1 \Rightarrow y=1
+\]
+
+\subsection*{6. Function of Two Random Variables}
+
+Transformation:
+\[
+Z=X+Y
+\]
+
+Tasks:
+\begin{itemize}
+\item Find $f_Z(z)$
+\item Find $f_Z(z)$ if $X$ and $Y$ are independent
+\item If $X\sim N(0,1)$ and $Y\sim N(0,1)$, prove $Z\sim N(0,2)$
+\item If $X,Y$ exponential with parameter $\lambda$, find $f_Z(z)$
+\end{itemize}
+
+\subsection*{7. Worked Example --- Derivation for $Z=X+Y$}
+
+CDF of $Z$:
+\[
+F_Z(z)=Pr(Z\le z)
+=Pr(X+Y\le z)
+\]
+
+Using joint PDF:
+\[
+F_Z(z)=\iint_{x+y\le z} f_{XY}(x,y)\,dx\,dy
+\]
+
+Integration limits:
+\[
+F_Z(z)=\int_{-\infty}^{\infty}\int_{-\infty}^{\,z-y}
+f_{XY}(x,y)\,dx\,dy
+\]
+
+PDF of $Z$:
+\[
+f_Z(z)=\frac{d}{dz}F_Z(z)
+\]
+
+\end{document}
