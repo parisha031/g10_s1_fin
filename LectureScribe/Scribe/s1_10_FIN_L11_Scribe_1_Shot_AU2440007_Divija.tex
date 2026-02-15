@@ -1,0 +1,321 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\title{Lecture Scribe \\ \large CSE400 -- Fundamentals of Probability in Computing}
+\author{Lecture 11: Transformation of Random Variables \\ Instructor: Dhaval Patel, PhD}
+\date{February 10, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This lecture covers:
+
+\begin{itemize}
+    \item Transformation of Random Variables
+    \item Function of Two Random Variables (Joint Transformations)
+    \item Illustrative examples:
+    \begin{itemize}
+        \item $Y = g(X)$
+        \item Uniform example
+        \item $Z = X + Y$
+    \end{itemize}
+\end{itemize}
+
+We assume the PDF of $X$ (and joint PDF where required) is known.
+
+\newpage
+\section{Part I: Transformation of a Single Random Variable}
+
+\subsection{Problem Setup}
+
+Let
+\[
+Y = g(X)
+\]
+where:
+\begin{itemize}
+    \item $X$ is a continuous random variable with PDF $f_X(x)$
+    \item $g(\cdot)$ is monotonic
+\end{itemize}
+
+Goal: Find $F_Y(y)$ and $f_Y(y)$.
+
+\subsection{Case 1: $g(x)$ Monotonically Increasing}
+
+\subsubsection*{Step 1: Find CDF}
+
+\[
+F_Y(y) = P(Y \le y) = P(g(X) \le y)
+\]
+
+Since $g$ is increasing:
+
+\[
+g(X) \le y \iff X \le g^{-1}(y)
+\]
+
+Thus,
+
+\[
+F_Y(y) = F_X(g^{-1}(y))
+\]
+
+\subsubsection*{Step 2: Differentiate}
+
+\[
+f_Y(y) = \frac{d}{dy} F_X(g^{-1}(y))
+\]
+
+Using chain rule:
+
+\[
+f_Y(y) = f_X(g^{-1}(y)) \left| \frac{d}{dy} g^{-1}(y) \right|
+\]
+
+Equivalently,
+
+\[
+f_Y(y) = f_X(x) \left| \frac{dx}{dy} \right|
+\quad \text{where } x = g^{-1}(y)
+\]
+
+\subsection{Case 2: $g(x)$ Monotonically Decreasing}
+
+\[
+F_Y(y) = P(Y \le y) = P(g(X) \le y)
+\]
+
+Since $g$ is decreasing:
+
+\[
+g(X) \le y \iff X \ge g^{-1}(y)
+\]
+
+Thus,
+
+\[
+F_Y(y) = 1 - F_X(g^{-1}(y))
+\]
+
+Differentiating,
+
+\[
+f_Y(y) = f_X(g^{-1}(y)) \left| \frac{d}{dy} g^{-1}(y) \right|
+\]
+
+\subsection{Final Transformation Formula}
+
+If $Y = g(X)$ and $g$ is monotonic,
+
+\[
+\boxed{
+f_Y(y) = f_X(x) \left| \frac{dx}{dy} \right|
+\quad \text{where } x = g^{-1}(y)
+}
+\]
+
+\textbf{Conditions:}
+\begin{itemize}
+    \item $g$ must be invertible
+    \item Limits must be transformed properly
+\end{itemize}
+
+\newpage
+\section{Worked Example}
+
+Let:
+\[
+X \sim \text{Uniform}(-1,1)
+\]
+
+Then,
+
+\[
+f_X(x) =
+\begin{cases}
+\dfrac{1}{2}, & -1 < x < 1 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+Find PDF of:
+
+\[
+Y = \sin\left(\frac{\pi X}{2}\right)
+\]
+
+\subsection*{Step 1: Invert}
+
+\[
+y = \sin\left(\frac{\pi X}{2}\right)
+\]
+
+\[
+X = \frac{2}{\pi} \sin^{-1}(y)
+\]
+
+\subsection*{Step 2: Derivative}
+
+\[
+\frac{dx}{dy} =
+\frac{2}{\pi} \cdot \frac{1}{\sqrt{1 - y^2}}
+\]
+
+\subsection*{Step 3: Apply Formula}
+
+\[
+f_Y(y) = f_X(x) \left| \frac{dx}{dy} \right|
+\]
+
+\[
+= \frac{1}{2} \cdot \frac{2}{\pi} \cdot \frac{1}{\sqrt{1-y^2}}
+\]
+
+\[
+\boxed{
+f_Y(y) = \frac{1}{\pi \sqrt{1-y^2}}, \quad -1 < y < 1
+}
+\]
+
+\newpage
+\section{Part II: Function of Two Random Variables}
+
+Let:
+
+\[
+Z = g(X,Y)
+\]
+
+Examples:
+\[
+X+Y, \quad X-Y, \quad XY, \quad \frac{X}{Y}
+\]
+
+Goal: Find $f_Z(z)$.
+
+\section{Example: $Z = X + Y$}
+
+\subsection{CDF Method}
+
+\[
+F_Z(z) = P(Z \le z) = P(X+Y \le z)
+\]
+
+\[
+= \iint_{x+y \le z} f_{XY}(x,y) \, dx \, dy
+\]
+
+Rewrite region:
+
+\[
+x \le z - y
+\]
+
+Thus,
+
+\[
+F_Z(z)
+= \int_{-\infty}^{\infty}
+\int_{-\infty}^{z-x}
+f_{XY}(x,y) \, dy \, dx
+\]
+
+Differentiate w.r.t $z$:
+
+\[
+\boxed{
+f_Z(z) = \int_{-\infty}^{\infty}
+f_{XY}(x, z-x) \, dx
+}
+\]
+
+\subsection{If $X$ and $Y$ Independent}
+
+\[
+f_{XY}(x,y) = f_X(x) f_Y(y)
+\]
+
+Thus,
+
+\[
+\boxed{
+f_Z(z) = \int_{-\infty}^{\infty}
+f_X(x) f_Y(z-x) \, dx
+}
+\]
+
+This is the \textbf{convolution formula}.
+
+\section{Special Cases}
+
+\subsection{Normal Case}
+
+If:
+\[
+X \sim N(0,1), \quad Y \sim N(0,1)
+\]
+and independent,
+
+\[
+Z = X + Y \sim N(0,2)
+\]
+
+\subsection{Exponential Case}
+
+If $X$ and $Y$ are exponential with parameter $\lambda$,
+
+\[
+f_X(x) = \lambda e^{-\lambda x}, \quad x>0
+\]
+
+Then using convolution,
+
+\[
+f_Z(z) =
+\lambda^2 z e^{-\lambda z}, \quad z>0
+\]
+
+(This is a Gamma distribution with shape 2.)
+
+\newpage
+\section{Final Exam Summary}
+
+\subsection*{Single Variable Transformation}
+
+\[
+f_Y(y) = f_X(x) \left| \frac{dx}{dy} \right|
+\quad \text{where } x = g^{-1}(y)
+\]
+
+\subsection*{Decreasing Case}
+
+\[
+F_Y(y) = 1 - F_X(g^{-1}(y))
+\]
+
+\subsection*{Sum of Two RVs}
+
+\[
+f_Z(z) =
+\int_{-\infty}^{\infty}
+f_X(x) f_Y(z-x) \, dx
+\]
+
+\subsection*{Key Conditions}
+
+\begin{itemize}
+    \item PDF of $X$ known
+    \item $g$ must be invertible
+    \item Change limits carefully
+    \item For two RVs use joint PDF
+    \item If independent $\rightarrow$ convolution
+\end{itemize}
+
+\end{document}
