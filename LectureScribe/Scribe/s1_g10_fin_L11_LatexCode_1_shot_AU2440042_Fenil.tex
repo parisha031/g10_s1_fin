@@ -1,0 +1,226 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+
+\begin{document}
+
+\begin{center}
+\Large \textbf{Lecture 11: Transformation of Random Variables}
+\end{center}
+
+% --------------------------------------------------
+\section*{1. Transformation of Random Variables}
+
+\subsection*{1.1 Definitions and Notation}
+
+Let $X$ be a continuous random variable (CRV) with:
+
+\[
+\text{PDF: } f_X(x)
+\]
+\[
+\text{CDF: } F_X(x)
+\]
+
+Assume:
+\[
+Y = g(X)
+\]
+where $g(\cdot)$ is a monotonic function.
+
+Goal: Find $f_Y(y)$ and $F_Y(y)$.
+
+\textbf{Step–1: CDF of $Y$}
+
+\[
+F_Y(y) = P(Y \le y)
+\]
+
+Since $Y = g(X)$,
+\[
+F_Y(y) = P(g(X) \le y)
+\]
+
+If $g(\cdot)$ is monotonic increasing,
+
+\[
+g(X) \le y \iff X \le g^{-1}(y)
+\]
+
+Therefore,
+
+\[
+F_Y(y) = P(X \le g^{-1}(y))
+\]
+
+\[
+F_Y(y) = F_X(g^{-1}(y))
+\]
+
+Differentiating w.r.t. $y$,
+
+\[
+f_Y(y) = \frac{d}{dy} F_X(g^{-1}(y))
+\]
+
+Using chain rule,
+
+\[
+f_Y(y) = f_X(g^{-1}(y)) \frac{d}{dy} g^{-1}(y)
+\]
+
+\textbf{Equivalently,}
+
+\[
+f_Y(y) = f_X(x) \left| \frac{dx}{dy} \right|
+\quad \text{where } x = g^{-1}(y)
+\]
+
+\textbf{Monotonic Decreasing Case}
+
+If $g(\cdot)$ is monotonic decreasing,
+
+\[
+F_Y(y) = P(Y \le y)
+\]
+\[
+= P(X \ge g^{-1}(y))
+\]
+\[
+= 1 - F_X(g^{-1}(y))
+\]
+
+Differentiating,
+
+\[
+f_Y(y) = -f_X(g^{-1}(y)) \frac{d}{dy} g^{-1}(y)
+\]
+
+Thus,
+
+\[
+f_Y(y) = f_X(g^{-1}(y)) \left| \frac{d}{dy} g^{-1}(y) \right|
+\]
+
+\textbf{Change of Limits}
+
+The support of $Y$ is obtained by transforming the limits of $X$ through $y = g(x)$.
+
+% --------------------------------------------------
+\subsection*{1.2 Worked Example}
+
+\textbf{Problem Statement}
+
+Let:
+\[
+X \sim \text{Uniform}(-1,1)
+\]
+
+Find the PDF of:
+\[
+Y = \sin\left(\frac{\pi X}{2}\right)
+\]
+
+\textbf{Given}
+
+\[
+f_X(x) =
+\begin{cases}
+\frac{1}{2}, & -1 < x < 1 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+\textbf{Solution}
+
+Invert transformation:
+
+\[
+X = \frac{2}{\pi} \sin^{-1}(Y)
+\]
+
+Compute derivative:
+
+\[
+\frac{dY}{dX} = \frac{\pi}{2} \sqrt{1 - Y^2}
+\]
+
+Using transformation formula,
+
+\[
+f_Y(y) = f_X(x) \left| \frac{dx}{dy} \right|
+\]
+
+Substitute:
+
+\[
+f_Y(y) = \frac{1}{2} \cdot \frac{\pi}{2} \frac{1}{\sqrt{1-y^2}}
+\]
+
+For:
+
+\[
+-1 < y < 1
+\]
+
+Thus,
+
+\[
+f_Y(y) =
+\begin{cases}
+\frac{\pi}{4\sqrt{1-y^2}}, & -1 < y < 1 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+% --------------------------------------------------
+\section*{2. Function of Two Random Variables}
+
+Let:
+\[
+Z = X + Y
+\]
+
+Goal: Find $f_Z(z)$.
+
+1. General derivation  
+2. If $X$ and $Y$ are independent  
+3. If $X \sim N(0,1)$ and $Y \sim N(0,1)$, show $Z \sim N(0,2)$  
+4. If $X$ and $Y$ are exponential RVs with parameter $\lambda$, find $f_Z(z)$  
+
+\subsection*{2.1 Derivation of CDF of $Z$}
+
+\[
+F_Z(z) = P(Z \le z)
+\]
+\[
+= P(X + Y \le z)
+\]
+\[
+= \iint_{x+y \le z} f_{XY}(x,y)\, dx\, dy
+\]
+
+From geometric region shown:
+
+\[
+F_Z(z) = \int_{-\infty}^{\infty}
+\int_{-\infty}^{z-y}
+f_{XY}(x,y)\, dx\, dy
+\]
+
+Changing order of integration:
+
+\[
+F_Z(z) =
+\int_{-\infty}^{\infty}
+\int_{-\infty}^{z-x}
+f_{XY}(x,y)\, dy\, dx
+\]
+
+Differentiating w.r.t. $z$ yields $f_Z(z)$.
+
+\bigskip
+\begin{center}
+\textbf{End of Lecture 11 Scribe}
+\end{center}
+
+\end{document}
