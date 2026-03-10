@@ -1,0 +1,24 @@
+{
+  "parameters": {
+    "n_iterations": 100000,
+    "n_loans": 1000,
+    "seed": 42
+  },
+  "risk_metrics": {
+    "expected_loss": 19729768.790443297,
+    "var95": 39070533.77857328,
+    "var99": 51594012.952537656,
+    "var999": 67633257.96631898,
+    "es95": 46890813.44386702,
+    "es99": 59109617.89051514,
+    "economic_capital": 47903489.17587568,
+    "n_iterations": 100000.0,
+    "sim_time_ms": 2882.8585000010207
+  },
+  "capital_comparison": {
+    "regulatory_pct": -0.4114442470981375,
+    "economic_analytical_pct": -0.6390768953490228,
+    "economic_mc_pct": 1.931572474057949,
+    "overestimation_pp": 0.2276326482508853
+  }
+}
