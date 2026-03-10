@@ -2,7 +2,7 @@
 ### CSE 400 – Fundamentals of Probability in Computing
 
 **Paper:** Benhamed & Gassouma (2023) – *Investigation and Modelling of Economic Systematic Risk and Capital Requirement: A Monte Carlo Simulation*, JRFM 16(4):241  
-**C++ source:** `main.cpp` + `histogram.cpp` (OpenCL) → converted to Python/NumPy
+-Python/NumPy
 
 ---
 
