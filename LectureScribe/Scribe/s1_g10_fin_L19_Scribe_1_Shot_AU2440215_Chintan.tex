@@ -1,0 +1,401 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+
+\begin{document}
+
+\section*{1 Joint Distribution of N Random Variables}
+
+\subsection*{1.1 Definitions and Notation}
+
+For random variables $( X_1, X_2, \ldots, X_N )$, the vector form is:
+
+\[
+\mathbf{X} =
+\begin{bmatrix}
+X_1 \\
+X_2 \\
+\vdots \\
+X_N
+\end{bmatrix}
+\]
+
+\begin{itemize}
+\item The joint distribution describes the probability behavior of all variables together.
+\item It can be represented using:
+\begin{itemize}
+\item Joint PMF
+\item Joint PDF
+\item Joint CDF
+\end{itemize}
+\end{itemize}
+
+\subsection*{1.2 Joint PMF}
+
+For discrete random variables:
+
+\[
+P_{X_1,X_2,\ldots,X_N}(x_1,x_2,\ldots,x_N)
+= P(X_1 = x_1, X_2 = x_2, \ldots, X_N = x_N)
+\]
+
+\subsection*{1.3 Joint CDF}
+
+\[
+F_{X_1,X_2,\ldots,X_N}(x_1,x_2,\ldots,x_N)
+= P(X_1 \le x_1, X_2 \le x_2, \ldots, X_N \le x_N)
+\]
+
+\subsection*{1.4 Joint PDF}
+
+\[
+f_{X_1,X_2,\ldots,X_N}(x_1,x_2,\ldots,x_N)
+= \frac{\partial^N F_{X_1,\ldots,X_N}(x_1,\ldots,x_N)}
+{\partial x_1 \partial x_2 \cdots \partial x_N}
+\]
+
+\subsection*{1.5 Independence of Random Variables}
+
+Let:
+
+\[
+\mathbf{X} = [X_1, X_2, \ldots, X_N]^T
+\]
+
+If variables are independent:
+
+\[
+f_X(x_1,x_2,\ldots,x_N)
+= \prod_{i=1}^{N} f_{X_i}(x_i)
+\]
+
+\section*{2 Joint Gaussian Random Variables}
+
+\subsection*{2.1 Joint Gaussian PDF}
+
+For two variables $( X )$ and $( Y )$:
+
+\[
+f_{XY}(x,y) =
+\frac{1}{2\pi \sigma_X \sigma_Y \sqrt{1-\rho^2}}
+\exp\left(
+-\frac{1}{2(1-\rho^2)}
+\left[
+\left(\frac{x-\mu_X}{\sigma_X}\right)^2
++
+\left(\frac{y-\mu_Y}{\sigma_Y}\right)^2
+-
+2\rho \left(\frac{x-\mu_X}{\sigma_X}\right)\left(\frac{y-\mu_Y}{\sigma_Y}\right)
+\right]
+\right)
+\]
+
+Where:
+
+\begin{itemize}
+\item $( \mu_X, \mu_Y )$: means
+\item $( \sigma_X, \sigma_Y )$: standard deviations
+\item $( \rho )$: Pearson correlation coefficient
+\end{itemize}
+
+\section*{3 Example 1: Jointly Gaussian Variables}
+
+\subsection*{3.1 Problem Statement}
+
+Given:
+
+\begin{itemize}
+\item $( \mu_X = 2, \ \sigma_X^2 = 1 )$
+\item $( \mu_Y = -3, \ \sigma_Y^2 = 4 )$
+\item $( \text{cov}(X,Y) = -1 )$
+\end{itemize}
+
+Find:
+
+(a) Joint PDF $( f_{XY}(x,y) )$ \\
+(b) Marginal PDFs $( f_X(x), f_Y(y) )$ \\
+(c) $( \Pr(X < 0) )$ in terms of Q-function
+
+\subsection*{3.2 Solution (a): Joint PDF}
+
+\textbf{Step 1: Correlation Coefficient}
+
+\[
+\rho_{XY} = \frac{\text{cov}(X,Y)}{\sigma_X \sigma_Y}
+\]
+
+From given variances:
+
+\[
+\sigma_X = \sqrt{1} = 1, \quad \sigma_Y = \sqrt{4} = 2
+\]
+
+Substitution:
+
+\[
+\rho_{XY} = \frac{-1}{(1)(2)} = -\frac{1}{2}
+\]
+
+\textbf{Step 2: Substitute in General Formula}
+
+\[
+\mu_X = 2, \ \sigma_X = 1, \ \mu_Y = -3, \ \sigma_Y = 2, \ \rho = -0.5
+\]
+
+Final Joint PDF:
+
+\[
+f_{XY}(x,y) =
+\frac{1}{2\pi \sqrt{3}}
+\exp\left(
+-\frac{2}{3}
+\left[
+(x-2)^2 + \frac{(x-2)(y+3)}{2} + \frac{(y+3)^2}{4}
+\right]
+\right)
+\]
+
+\subsection*{3.3 Solution (b): Marginal PDFs}
+
+Marginals:
+
+\[
+f_X(x) = \int_{-\infty}^{\infty} f_{XY}(x,y)\,dy, \quad
+f_Y(y) = \int_{-\infty}^{\infty} f_{XY}(x,y)\,dx
+\]
+
+Key property:
+
+\[
+X \sim \mathcal{N}(\mu_X, \sigma_X^2), \quad
+Y \sim \mathcal{N}(\mu_Y, \sigma_Y^2)
+\]
+
+Thus:
+
+\[
+f_X(x) = \frac{1}{\sqrt{2\pi}} \exp\left(-\frac{(x-2)^2}{2}\right)
+\]
+
+\[
+f_Y(y) = \frac{1}{2\sqrt{2\pi}} \exp\left(-\frac{(y+3)^2}{8}\right)
+\]
+
+\subsection*{3.4 Solution (c): Probability $( \Pr(X < 0) )$}
+
+\textbf{Step 1: CDF}
+
+\[
+F_X(x) = \Pr(X \le x), \quad F_X(0) = \Pr(X < 0)
+\]
+
+\textbf{Step 2: Standardization}
+
+\[
+Z = \frac{X - \mu_X}{\sigma_X}
+\]
+
+\[
+\Pr(X < 0) = \Pr\left(Z < \frac{0-2}{1}\right)
+= \Pr(Z < -2)
+= \Phi(-2)
+\]
+
+\textbf{Step 3: Symmetry}
+
+\[
+\Phi(-x) = 1 - \Phi(x) = \Pr(Z > x)
+\]
+
+\[
+\Pr(Z < -2) = \Pr(Z > 2)
+\]
+
+\textbf{Step 4: Q-function}
+
+\[
+Q(x) = \Pr(Z > x)
+\]
+
+Final Answer:
+
+\[
+\Pr(X < 0) = Q(2)
+\]
+
+\section*{4 Application: Large MIMO System}
+
+\subsection*{4.1 System Setup}
+
+\begin{itemize}
+\item System with $( M )$ transmit antennas and $( N )$ receive antennas
+\item Each path between antenna $( j )$ and $( i )$ is modeled as random variable $( h_{ij} )$
+\end{itemize}
+
+\subsection*{4.2 Channel Matrix}
+
+\[
+H =
+\begin{bmatrix}
+h_{11} & h_{12} & \cdots & h_{1N} \\
+h_{21} & h_{22} & \cdots & h_{2N} \\
+\vdots & \vdots & \ddots & \vdots \\
+h_{M1} & h_{M2} & \cdots & h_{MN}
+\end{bmatrix}
+\]
+
+\section*{5 Example 2: Uniformly Distributed 3D Vector}
+
+\subsection*{5.1 Problem Statement}
+
+\[
+X = (X_1, X_2, X_3)
+\]
+
+Region:
+
+\[
+|X_1| \le 1,\quad |X_2| \le 1,\quad |X_3| \le 1
+\]
+
+Joint PDF:
+
+\[
+f_{X_1,X_2,X_3}(x_1,x_2,x_3) =
+\begin{cases}
+C, & \text{inside cube} \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+\subsection*{5.2 Solution}
+
+\textbf{(a) Find $( C )$}
+
+\[
+\int_{-1}^{1} \int_{-1}^{1} \int_{-1}^{1} C \, dx_1 dx_2 dx_3 = 1
+\]
+
+\[
+C (2)(2)(2) = 1 \Rightarrow C = \frac{1}{8}
+\]
+
+\textbf{(b) Marginal $( f_{X_1,X_2}(x_1,x_2) )$}
+
+\[
+f_{X_1,X_2}(x_1,x_2)
+= \int_{-1}^{1} \frac{1}{8} dx_3
+= \frac{1}{4}, \quad -1 \le x_1,x_2 \le 1
+\]
+
+\textbf{(c) Marginal $( f_{X_1}(x_1) )$}
+
+\[
+f_{X_1}(x_1)
+= \int_{-1}^{1} \int_{-1}^{1} \frac{1}{8} dx_2 dx_3
+= \frac{1}{2}, \quad -1 \le x_1 \le 1
+\]
+
+\textbf{(d) Conditional}
+
+\[
+f_{X_1|X_2,X_3}(x_1|x_2,x_3)
+= \frac{f_{X_1,X_2,X_3}(x_1,x_2,x_3)}
+{f_{X_2,X_3}(x_2,x_3)}
+= \frac{1/8}{1/4} = \frac{1}{2}
+\]
+
+\textbf{(e) Conditional}
+
+\[
+f_{X_1,X_2|X_3}(x_1,x_2|x_3)
+= \frac{f_{X_1,X_2,X_3}(x_1,x_2,x_3)}
+{f_{X_3}(x_3)}
+= \frac{1/8}{1/2} = \frac{1}{4}
+\]
+
+\textbf{(f) Independence Check}
+
+Condition:
+
+\[
+f_{X_1,X_2,X_3}(x_1,x_2,x_3)
+= f_{X_1}(x_1) f_{X_2}(x_2) f_{X_3}(x_3)
+\]
+
+LHS:
+
+\[
+\frac{1}{8}
+\]
+
+RHS:
+
+\[
+\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2}
+= \frac{1}{8}
+\]
+
+Conclusion: Independent
+
+\section*{6 Example 3: Trivariate Random Variables}
+
+\subsection*{6.1 Problem Statement}
+
+\[
+f_{XYZ}(x,y,z) =
+\begin{cases}
+K e^{-(ax+by+cz)}, & x>0, y>0, z>0 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+\subsection*{6.2 Solution}
+
+\textbf{(a) Find $( K )$}
+
+\[
+\int_0^\infty \int_0^\infty \int_0^\infty K e^{-(ax+by+cz)} dx\,dy\,dz = 1
+\]
+
+\[
+K \left(\frac{1}{a}\right)\left(\frac{1}{b}\right)\left(\frac{1}{c}\right) = 1
+\]
+
+\[
+K = abc
+\]
+
+\textbf{(b) Marginal Joint PDF}
+
+\[
+f_{XY}(x,y)
+= \int_0^\infty f_{XYZ}(x,y,z) dz
+= ab e^{-(ax+by)}, \quad x,y>0
+\]
+
+\textbf{(c) Marginal PDF}
+
+\[
+f_X(x)
+= \int_0^\infty f_{XY}(x,y) dy
+= a e^{-ax}, \quad x>0
+\]
+
+\textbf{(d) Independence}
+
+\[
+f_{XYZ}(x,y,z) = f_X(x) f_Y(y) f_Z(z)
+\]
+
+\[
+abc e^{-(ax+by+cz)}
+= (ae^{-ax})(be^{-by})(ce^{-cz})
+= abc e^{-(ax+by+cz)}
+\]
+
+Conclusion: Independent
+
+\bigskip
+\textbf{End of Lecture 19 Scribe}
+
+\end{document}
