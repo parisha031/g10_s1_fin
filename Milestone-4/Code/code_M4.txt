@@ -1,0 +1,93 @@
+#include <iostream>
+#include <vector>
+#include <random>
+#include <cmath>
+#include <numeric>
+#include <algorithm>
+
+using namespace std;
+
+// Loan structure
+struct Loan {
+    double pd;         // default probability
+    double ead;        // exposure at default
+    double lgd;        // loss given default
+    double threshold;  // default threshold
+    int region;        // borrower region
+};
+
+// Function to compute mean
+double mean(const vector<double>& v) {
+    return accumulate(v.begin(), v.end(), 0.0) / v.size();
+}
+
+int main() {
+    const int N = 1000;           // number of loans
+    const int iterations = 10000; // Monte Carlo runs
+    const double w = 0.3;         // systematic risk weight
+
+    // Random generators
+    random_device rd;
+    mt19937 gen(rd());
+    normal_distribution<> normal(0.0, 1.0);
+    uniform_real_distribution<> uniform(0.0, 1.0);
+
+    // Portfolio initialization
+    vector<Loan> portfolio(N);
+
+    for (int i = 0; i < N; i++) {
+        portfolio[i].pd = 0.02 + 0.05 * uniform(gen);   // random PD between 2% and 7%
+        portfolio[i].ead = 100000 + 50000 * uniform(gen); // exposure between 100k and 150k
+        portfolio[i].lgd = 0.45;                        // fixed LGD
+        portfolio[i].threshold = -1.5;                 // default threshold
+        portfolio[i].region = i % 3;
+    }
+
+    vector<double> losses;
+
+    // Monte Carlo Simulation
+    for (int iter = 0; iter < iterations; iter++) {
+        double portfolio_loss = 0.0;
+
+        // systematic economic factor
+        double X = normal(gen);
+
+        for (int i = 0; i < N; i++) {
+            // -------- Randomized Loan Approval --------
+            double p_approve = 1.0 - portfolio[i].pd;   // approval probability
+            double r = uniform(gen);
+
+            bool approved = (r < p_approve);
+
+            if (!approved) continue; // reject loan
+
+            // -------- Credit Risk Model --------
+            double epsilon = normal(gen);
+
+            double Ui = w * X + sqrt(1 - w * w) * epsilon;
+
+            // borrower defaults
+            if (Ui < portfolio[i].threshold) {
+                portfolio_loss += portfolio[i].ead * portfolio[i].lgd;
+            }
+        }
+
+        losses.push_back(portfolio_loss);
+    }
+
+    // Compute Expected Loss
+    double expected_loss = mean(losses);
+
+    // Compute VaR 95 and VaR 99
+    sort(losses.begin(), losses.end());
+    double var95 = losses[(int)(0.95 * iterations)];
+    double var99 = losses[(int)(0.99 * iterations)];
+
+    // Print Results
+    cout << "Randomized Algorithm Results\n";
+    cout << "Expected Loss = " << expected_loss << endl;
+    cout << "VaR 95% = " << var95 << endl;
+    cout << "VaR 99% = " << var99 << endl;
+
+    return 0;
+}
