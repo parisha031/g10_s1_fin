@@ -1,0 +1,286 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+
+\title{Lecture 23: Predicting the Impossible --- Tail Bounds and System Reliability\\
+(Case Study: Amazon Black Friday Sale 2026)}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Amazon Black Friday Sale 2026 Context}
+
+\subsection{Scenario Description}
+The Amazon Black Friday Sale 2026 is expected to begin on Friday, November 27, 2026.
+
+\textbf{Timeline:}
+\begin{itemize}
+    \item Early Deals: November 20--21, 2026
+    \item Main Sale: November 25--27, 2026
+    \item Cyber Monday: November 30, 2026
+\end{itemize}
+
+\subsection{System Context (Uncertainty and Computing)}
+Datacenter receives job arrivals modeled probabilistically.
+
+\textbf{Observations:}
+\begin{itemize}
+    \item Highlighted server has $\geq k$ jobs
+    \item Many arrivals within one hour ($\geq k$ jobs)
+\end{itemize}
+
+Arrivals modeled using Poisson arrivals.
+
+\section{Problem Statement: Tail Risk in Systems}
+
+\subsection{Key Observation}
+``The mean is safe. The tail is catastrophic.''
+
+\subsection{Simulation Setup}
+\begin{itemize}
+    \item Server traffic simulated over 1000 minutes
+    \item Distribution: Poisson with $\lambda = 50$
+    \item Crash threshold: $k = 60$
+\end{itemize}
+
+\subsection{Objective}
+Compute:
+\[
+P(X \geq 60)
+\]
+
+\section{Probability Bounds Framework}
+
+\subsection{Insight}
+Exact probability may not always be computable. Use upper bounds instead.
+
+``Better inputs yield tighter bounds.''
+
+\subsection{Hierarchy of Bounds}
+
+\begin{tabular}{|c|c|c|}
+\hline
+Level & Method & Input Required \\
+\hline
+Level 1 & Markov's Inequality & Mean ($\mu$) \\
+Level 2 & Chebyshev's Inequality & Variance ($\sigma^2$) \\
+Level 3 & Chernoff Bound & Full distribution (MGF) \\
+\hline
+\end{tabular}
+
+\section{Markov's Inequality}
+
+\subsection{Definition / Statement}
+\[
+P(X \geq a) \leq \frac{E[X]}{a}
+\]
+
+\subsection{Properties}
+\begin{itemize}
+    \item Requires only mean ($\mu$)
+    \item Decay behavior: linear $\left(\frac{1}{k}\right)$
+    \item Observation: wasted over-estimate
+\end{itemize}
+
+\subsection{Observation}
+\begin{itemize}
+    \item Exact $\approx 0.004$
+    \item Markov $\approx 0.714$
+\end{itemize}
+
+\section{Chebyshev's Inequality}
+
+\subsection{Definition / Statement}
+\[
+P(|X - \mu| \geq a) \leq \frac{\sigma^2}{a^2}
+\]
+
+\subsection{Alternative Form (Tail Form)}
+\[
+P(X \geq a) \leq \frac{\sigma^2}{(a - \mu)^2}
+\]
+
+\subsection{Properties}
+\begin{itemize}
+    \item Requires mean ($\mu$) and variance ($\sigma^2$)
+    \item Decay behavior: polynomial $\left(\frac{1}{k^2}\right)$
+\end{itemize}
+
+\subsection{Observation}
+\begin{itemize}
+    \item Exact $\approx 0.004$
+    \item Chebyshev $\approx 0.125$
+\end{itemize}
+
+\section{Chernoff Bound}
+
+\subsection{Definition / Statement}
+\[
+P(X \geq a) \leq \min_{t > 0} e^{-ta} M_X(t)
+\]
+
+\subsection{Alternative Form (Poisson case)}
+\[
+P(X \geq a) \leq e^{-\lambda h(r)} \quad \text{where } r = \frac{a}{\lambda}
+\]
+
+\subsection{Properties}
+\begin{itemize}
+    \item Requires Moment Generating Function (MGF)
+    \item Decay behavior: exponential $(e^{-k})$
+\end{itemize}
+
+\subsection{Observation}
+\begin{itemize}
+    \item Exact $\approx 0.092$
+    \item Chernoff $\approx 0.391$
+\end{itemize}
+
+\section{Comparative Decay Behavior}
+
+\subsection{Summary}
+
+\begin{tabular}{|c|c|}
+\hline
+Method & Decay Type \\
+\hline
+Markov & Linear $(1/k)$ \\
+Chebyshev & Polynomial $(1/k^2)$ \\
+Chernoff & Exponential $(e^{-k})$ \\
+\hline
+\end{tabular}
+
+\subsection{Key Statements}
+\begin{itemize}
+    \item Chernoff decays exponentially, closely mapping reality.
+    \item Markov decays linearly, remaining pessimistic.
+\end{itemize}
+
+\section{Case Study: SLA Breach}
+
+\subsection{Scenario}
+\begin{itemize}
+    \item Traffic: Poisson $\lambda = 500$
+    \item SLA threshold: $k = 600$
+\end{itemize}
+
+\subsection{Objective}
+\[
+P(X \geq 600)
+\]
+
+\section{Comparison of Bounds}
+
+\subsection{Results}
+
+\begin{tabular}{|c|c|}
+\hline
+Method & Probability Estimate \\
+\hline
+Exact & $\sim 1.4\%$ \\
+Chernoff & $\sim 8.8\%$ \\
+Chebyshev & $\sim 20\%$ \\
+Markov & $\sim 90.9\%$ \\
+\hline
+\end{tabular}
+
+\subsection{Observation}
+\begin{itemize}
+    \item Markov produces extremely loose bound
+    \item Chernoff closest to exact
+\end{itemize}
+
+\section{Cost of Loose Bounds}
+
+\subsection{Waste Multiplier Definition}
+\[
+\text{Waste Multiplier} = \frac{\text{Exact Probability}}{\text{Bound Estimate}}
+\]
+
+\subsection{Observations}
+At $\lambda = 500$:
+\begin{itemize}
+    \item Chernoff: $\sim 10.7\times$ waste
+    \item Chebyshev: $\sim 6422\times$ waste
+    \item Markov: $\sim 107039\times$ waste
+\end{itemize}
+
+\subsection{Key Statement}
+``Bad math equals wasted money.''
+
+\section{Distribution Sensitivity}
+
+\subsection{Observations}
+Different workloads:
+\begin{itemize}
+    \item Normal
+    \item Poisson
+    \item Binomial
+    \item Gamma (bursty, heavy-tailed)
+\end{itemize}
+
+\subsection{Insight}
+\begin{itemize}
+    \item Chernoff relies on clean MGF
+    \item For heavy-tailed (Gamma): may over-estimate
+    \item Engineers may fallback to Chebyshev
+\end{itemize}
+
+\section{Engineer's Decision Matrix}
+
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Method & Requires & Tail Decay & Tightness & Use Case \\
+\hline
+Markov & Mean ($\mu$) & $1/k$ & Loose & Only mean known \\
+Chebyshev & Mean + Variance & $1/k^2$ & Moderate & Variance known \\
+Chernoff & Full MGF & $e^{-k}$ & Tight & Precise SLA systems \\
+\hline
+\end{tabular}
+
+\section{Class Participation: Laplace Distribution}
+
+\subsection{Problem Setup}
+\[
+X \sim \text{Laplace}(\mu, b)
+\]
+
+\subsection{Given}
+\begin{itemize}
+    \item Threshold: $a = \mu + 3\sigma$
+    \item Relation: $\sigma = \sqrt{2}\, b$
+\end{itemize}
+
+\subsection{Objective}
+Derive Chernoff bound.
+
+\section{Derivation Blueprint}
+
+\begin{itemize}
+    \item Step 1: Compute MGF
+    \[
+    M_X(t) = E[e^{tX}]
+    \]
+
+    \item Step 2: Apply Chernoff Inequality
+    \[
+    P(X \geq a) \leq e^{-ta} M_X(t)
+    \]
+
+    \item Step 3: Optimize
+    \begin{itemize}
+        \item Differentiate w.r.t. $t$
+        \item Set derivative $= 0$
+        \item Solve for optimal $t$
+    \end{itemize}
+
+    \item Step 4: Substitute and Finalize
+    \begin{itemize}
+        \item Substitute optimal $t$
+        \item Obtain tightest bound
+    \end{itemize}
+\end{itemize}
+
+\end{document}
