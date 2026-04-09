@@ -1,0 +1,952 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{lmodern}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\onehalfspacing
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{CSE400 -- Fundamentals of Probability in Computing}
+\fancyhead[R]{Lecture 23}
+\fancyfoot[C]{\thepage}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+
+\title{\textbf{Lecture Scribe}\\[0.3em]
+\large CSE400 -- Fundamentals of Probability in Computing\\
+\large Lecture 23: Predicting the Impossible: Tail Bounds and System Reliability}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{1. What the Lecture Covers}
+
+This lecture studies tail probabilities and their role in system reliability, using the Amazon Black Friday Sale 2026 as a case study. It focuses on estimating the probability of rare but high-impact events, such as a server receiving unusually high traffic.
+
+The lecture connects:
+\begin{itemize}
+    \item uncertainty
+    \item server traffic modeling
+    \item probability bounds
+    \item system failure prediction
+    \item capacity planning
+\end{itemize}
+
+The main mathematical tools discussed are:
+\begin{itemize}
+    \item Markov's Inequality
+    \item Chebyshev's Inequality
+    \item Chernoff Bound
+\end{itemize}
+
+The lecture also compares how these bounds behave in practice and how they affect engineering decisions and financial over-provisioning.
+
+\section*{2. Background of the Case Study: Amazon Black Friday Sale 2026}
+
+The lecture begins with the scenario of the Amazon Black Friday Sale 2026, expected to begin on Friday, November 27, 2026. The timeline shown in the lecture includes:
+
+\begin{itemize}
+    \item Early Deals: likely starting as early as November 20 or 21, 2026
+    \item Main Sale Period: November 25 -- November 27, 2026
+    \item Cyber Monday: November 30, 2026
+\end{itemize}
+
+The lecture also presents a target matrix and business context, indicating heavy demand across:
+\begin{itemize}
+    \item electronics \& tech
+    \item Amazon devices
+    \item fashion \& apparel
+    \item home \& kitchen
+\end{itemize}
+
+This business event is used as the real-world motivation for studying tail risk in server systems.
+
+\section*{3. Topic Overview: Tail Events and System Reliability}
+
+The lecture frames the problem as one of predicting system failures caused by rare traffic spikes.
+
+Two central traffic-event examples are shown:
+
+\subsection*{3.1 Server Overload Event}
+
+A highlighted server has at least \(k\) jobs.
+
+\subsection*{3.2 Datacenter Burst Event}
+
+There are at least \(k\) arrivals within one hour.
+
+These are examples of tail events, where the quantity of interest becomes unusually large.
+
+The lecture emphasizes that:
+
+\textbf{The mean may appear safe, but the tail can be catastrophic.}
+
+Thus, the goal is not only to study average traffic, but to estimate the probability of extreme traffic levels that may lead to SLA breach or system crash.
+
+\section*{4. Definitions and Notation}
+
+\subsection*{4.1 Random Variable}
+
+Let \(X\) denote the traffic load or number of requests/arrivals.
+
+Examples in the lecture include:
+\begin{itemize}
+    \item requests per minute
+    \item jobs at a server
+    \item arrivals in a datacenter
+\end{itemize}
+
+\subsection*{4.2 Tail Probability}
+
+The lecture studies probabilities of the form:
+
+\[
+P(X \ge k)
+\]
+
+This is the probability that the random variable \(X\) exceeds a threshold \(k\).
+
+This is the central object throughout the lecture.
+
+\subsection*{4.3 Mean}
+
+The mean of the traffic load is denoted by:
+
+\[
+\mu = E[X]
+\]
+
+This is the expected or average traffic.
+
+\subsection*{4.4 Variance}
+
+The variance is denoted by:
+
+\[
+\sigma^2 = \mathrm{Var}(X)
+\]
+
+This measures spread around the mean.
+
+\subsection*{4.5 Moment Generating Function (MGF)}
+
+The MGF is denoted by:
+
+\[
+M_X(t) = E[e^{tX}]
+\]
+
+This quantity is used in deriving the Chernoff bound.
+
+\subsection*{4.6 Threshold / Failure Point}
+
+A threshold \(k\) is used to define a dangerous or failure event.
+
+Examples shown in the lecture:
+\begin{itemize}
+    \item Crash threshold: \(k = 60\)
+    \item SLA breach threshold: \(k = 550\)
+    \item General threshold notation: \(k\)
+\end{itemize}
+
+\section*{5. Why Tail Bounds Are Needed}
+
+The lecture explains that exact tail probabilities are not always easy to compute. Therefore, one often uses upper bounds.
+
+The lecture explicitly states the hierarchy:
+
+\[
+\text{Better inputs yield tighter bounds}
+\]
+
+Three levels are shown:
+
+\begin{itemize}
+    \item \textbf{Level 1: Markov's Inequality} \\
+    Input required: Mean \((\mu)\)
+
+    \item \textbf{Level 2: Chebyshev's Inequality} \\
+    Input required: Variance \((\sigma^2)\)
+
+    \item \textbf{Level 3: Chernoff Bound} \\
+    Input required: Full distribution / MGF
+\end{itemize}
+
+The lecture’s insight is:
+
+\[
+\text{The more we know about the distribution, the less we have to over-estimate.}
+\]
+
+\section*{6. Simulated Traffic Example from the Lecture}
+
+A simulated server traffic plot is shown for:
+
+\begin{itemize}
+    \item 1000 minutes
+    \item Poisson with \(\lambda = 50\)
+\end{itemize}
+
+The graph marks:
+\begin{itemize}
+    \item average traffic near 50 requests/minute
+    \item crash threshold at \(k = 60\)
+\end{itemize}
+
+The lecture also notes:
+\begin{itemize}
+    \item 87 crashes / 1000 minutes
+    \item empirical crash rate: \(8.7\%\)
+\end{itemize}
+
+The key question posed is:
+
+\[
+P(X \ge 60)
+\]
+
+This becomes the motivating example for applying tail bounds.
+
+\section*{7. Markov's Inequality}
+
+\subsection*{7.1 Statement of Result}
+
+For a nonnegative random variable \(X\), the lecture gives:
+
+\[
+P(X \ge a) \le \frac{\mu}{a}
+\]
+
+where
+
+\[
+\mu = E[X]
+\]
+
+This is the Markov bound.
+
+\subsection*{7.2 Inputs Required}
+
+Markov requires only:
+\begin{itemize}
+    \item Mean \((\mu)\)
+\end{itemize}
+
+\subsection*{7.3 Decay Behavior}
+
+The lecture states that Markov decays as:
+
+\[
+\frac{1}{k}
+\]
+
+This is described as linear decay.
+
+\subsection*{7.4 Property / Interpretation from Lecture}
+
+The lecture summarizes Markov as:
+
+\[
+\text{Requires only the mean, but wastes space.}
+\]
+
+and shows that it can produce a large wasted over-estimate.
+
+\subsection*{7.5 Example Shown in Lecture}
+
+At one illustrated threshold, the lecture shows:
+
+\begin{itemize}
+    \item Exact: \(0.004\)
+    \item Markov: \(0.714\)
+\end{itemize}
+
+This is labeled as:
+
+\[
+165\times \text{ too high}
+\]
+
+\section*{8. Chebyshev's Inequality}
+
+\subsection*{8.1 Statement of Result}
+
+The lecture gives Chebyshev's inequality as:
+
+\[
+P(X \ge a) \le \frac{\sigma^2}{(a-\mu)^2}
+\]
+
+and also presents the centered form visually through the comparison chart:
+
+\[
+P(|X-\mu| \ge a) \le \frac{\mathrm{Var}(X)}{a^2}
+\]
+
+The form used in the traffic-threshold discussion is the one-sided threshold form:
+
+\[
+P(X \ge a) \le \frac{\sigma^2}{(a-\mu)^2}
+\]
+
+\subsection*{8.2 Inputs Required}
+
+Chebyshev requires:
+\begin{itemize}
+    \item Mean \((\mu)\)
+    \item Variance \((\sigma^2)\)
+\end{itemize}
+
+\subsection*{8.3 Decay Behavior}
+
+The lecture states that Chebyshev decays as:
+
+\[
+\frac{1}{k^2}
+\]
+
+This is described as polynomial decay.
+
+\subsection*{8.4 Property / Interpretation from Lecture}
+
+The lecture summarizes Chebyshev as:
+
+\[
+\text{Tighter predictions via variance}
+\]
+
+\subsection*{8.5 Example Shown in Lecture}
+
+At one threshold shown in the graph, the lecture gives:
+
+\begin{itemize}
+    \item Exact: \(0.004\)
+    \item Chebyshev: \(0.125\)
+\end{itemize}
+
+This is labeled as:
+
+\[
+29\times \text{ too high}
+\]
+
+\section*{9. Chernoff Bound}
+
+\subsection*{9.1 Statement of Result}
+
+The lecture gives the Chernoff inequality in the form:
+
+\[
+P(X \ge a) \le \min_{t>0} e^{-ta} M_X(t)
+\]
+
+where
+
+\[
+M_X(t)=E[e^{tX}]
+\]
+
+This is the central Chernoff bound used in the lecture.
+
+\subsection*{9.2 Inputs Required}
+
+Chernoff requires:
+\begin{itemize}
+    \item Full MGF / distribution information
+\end{itemize}
+
+\subsection*{9.3 Decay Behavior}
+
+The lecture states that Chernoff decays as:
+
+\[
+e^{-k}
+\]
+
+This is described as exponential decay.
+
+\subsection*{9.4 Property / Interpretation from Lecture}
+
+The lecture summarizes Chernoff as:
+
+\[
+\text{The power of the Moment Generating Function}
+\]
+
+\subsection*{9.5 Poisson Special Form Shown in Lecture}
+
+For Poisson-type behavior, the lecture also shows the bound in the form:
+
+\[
+P(X \ge a) \le e^{-\lambda(r\ln r-r+1)}
+\]
+
+where
+
+\[
+r=\frac{a}{\lambda}
+\]
+
+This is shown as the optimized Chernoff-style expression for the Poisson tail.
+
+\subsection*{9.6 Example Shown in Lecture}
+
+The lecture gives an example with telemetry metrics:
+
+\begin{itemize}
+    \item Exact: \(0.092\)
+    \item Chernoff: \(0.391\)
+\end{itemize}
+
+and labels Chernoff as:
+
+\[
+\text{Tightest bound}
+\]
+
+\section*{10. Comparison of Decay Rates}
+
+A dedicated slide compares how the three bounds decay with threshold \(k\).
+
+\subsection*{10.1 Markov}
+
+\[
+P(X \ge a) \le \frac{E[X]}{a}
+\]
+
+Decay:
+
+\[
+\frac{1}{k}
+\]
+
+This is linear decay.
+
+\subsection*{10.2 Chebyshev}
+
+\[
+P(|X-\mu| \ge a) \le \frac{\mathrm{Var}(X)}{a^2}
+\]
+
+Decay:
+
+\[
+\frac{1}{k^2}
+\]
+
+This is polynomial decay.
+
+\subsection*{10.3 Chernoff}
+
+\[
+P(e^{tX} \ge e^{ta}) \le \frac{E[e^{tX}]}{e^{ta}}
+\]
+
+leading to:
+
+\[
+P(X \ge a) \le e^{-ta} M_X(t)
+\]
+
+Decay:
+
+\[
+e^{-k}
+\]
+
+This is exponential decay.
+
+\subsection*{10.4 Result from Lecture}
+
+The lecture explicitly states:
+
+\begin{itemize}
+    \item Chernoff decays exponentially, closely mapping reality.
+    \item Markov decays linearly, remaining hopelessly pessimistic.
+\end{itemize}
+
+\section*{11. Case Study: Black Friday SLA Breach}
+
+The lecture then moves to a larger-scale case study.
+
+\subsection*{11.1 Simulation Setup}
+
+The traffic simulation shown is:
+
+\begin{itemize}
+    \item Full 24 hours
+    \item Poisson with \(\lambda = 500\)
+\end{itemize}
+
+\subsection*{11.2 Parameters Given in Lecture}
+
+The scenario parameters shown are:
+
+\begin{itemize}
+    \item Average Load: \(\lambda = 500\) requests/min
+    \item SLA Threshold: \(k = 600\) requests/min
+\end{itemize}
+
+This threshold is treated as the system failure point.
+
+The engineering task posed is:
+
+\[
+\text{Predict } P(X>600) \text{ to size backup capacity. Which bound should be trusted?}
+\]
+
+\section*{12. Worked Example: Black Friday Tail Risk Comparison}
+
+A bar-chart example compares the exact risk and all three bounds.
+
+The lecture gives:
+
+\begin{itemize}
+    \item Exact Risk: \(\sim 1.4\%\)
+    \item Chernoff Bound: \(\sim 8.8\%\)
+    \item Chebyshev Bound: \(\sim 20\%\)
+    \item Markov Bound: \(\sim 90.9\%\)
+\end{itemize}
+
+\subsection*{12.1 Worked Interpretation (from Lecture Content)}
+
+The lecture states:
+
+\textit{If an architect trusts Markov, they see a 90\% chance of failure on Black Friday. They will declare the system fundamentally broken and buy massive, unnecessary capacity.}
+
+\section*{13. Financial Interpretation: Cost of a Loose Bound}
+
+The lecture directly connects mathematical over-estimation to business cost.
+
+\subsection*{13.1 Statement of Result}
+
+The lecture defines:
+
+\[
+\text{Waste Multiplier}
+=
+\frac{\text{Bound Estimate}}{\text{Exact Probability}}
+\]
+
+\subsection*{13.2 Interpretation}
+
+The lecture states:
+
+\[
+\text{Mathematical over-estimation = Financial over-provisioning}
+\]
+
+and explains that if the estimated failure probability is too high, engineers buy backup servers they do not actually need.
+
+\section*{14. Worked Example: Over-Provisioning Multiplier}
+
+The lecture gives a specific example at:
+
+\[
+\lambda = 500
+\]
+
+with the following waste multipliers:
+
+\begin{itemize}
+    \item Chernoff: \(10.7\times\) waste
+    \item Chebyshev: \(6,422\times\) waste
+    \item Markov: \(107,039\times\) waste
+\end{itemize}
+
+\subsection*{14.1 Statement from Lecture}
+
+The lecture notes that:
+
+\textit{If servers cost \$1,000/month, trusting Markov costs millions in unused backups.}
+
+\section*{15. Different Workloads, Different Distributions}
+
+The lecture shows that bound quality depends on the traffic model.
+
+The distributions/workloads shown are:
+
+\begin{itemize}
+    \item Normal -- stable batch jobs
+    \item Poisson -- independent web requests
+    \item Binomial -- fixed pool of enterprise users
+    \item Gamma -- bursty, heavy-tailed video streaming
+\end{itemize}
+
+\subsection*{15.1 Result from Lecture}
+
+The lecture notes that for:
+\begin{itemize}
+    \item Normal
+    \item Poisson
+    \item Binomial
+\end{itemize}
+
+Chernoff remains relatively useful.
+
+But for:
+\begin{itemize}
+    \item Gamma (bursty, heavy-tailed traffic)
+\end{itemize}
+
+Chernoff can over-estimate more.
+
+The lecture explicitly states:
+
+\textit{Chernoff relies on a clean MGF. For bursty, heavy-tailed traffic (Gamma), it can over-estimate. In these edge cases, engineers must rely on simulations or fall back to Chebyshev.}
+
+\section*{16. Engineer's Decision Matrix}
+
+The lecture concludes with a decision table comparing the three bounds.
+
+\subsection*{16.1 Markov}
+
+Requires:
+\[
+\text{Mean } (\mu)
+\]
+
+Tail Decay:
+\[
+1/k
+\]
+
+Tightness:
+\[
+\text{Loose}
+\]
+
+Use Case:
+\begin{itemize}
+    \item Only the mean is known
+    \item rough sanity check
+\end{itemize}
+
+\subsection*{16.2 Chebyshev}
+
+Requires:
+\[
+\text{Mean + Variance } (\mu,\sigma^2)
+\]
+
+Tail Decay:
+\[
+1/k^2
+\]
+
+Tightness:
+\[
+\text{Moderate}
+\]
+
+Use Case:
+\begin{itemize}
+    \item Variance is known
+    \item distribution shape is unclear
+\end{itemize}
+
+\subsection*{16.3 Chernoff}
+
+Requires:
+\[
+\text{Full MGF}
+\]
+
+Tail Decay:
+\[
+e^{-k}
+\]
+
+Tightness:
+\[
+\text{Tight}
+\]
+
+Use Case:
+\begin{itemize}
+    \item SLA precision matters
+    \item sizing infrastructure for known traffic models
+\end{itemize}
+
+\section*{17. Class Participation Problem: Bounding the Laplace Distribution}
+
+The final pages present a class exercise.
+
+\subsection*{17.1 Problem Setup}
+
+The lecture gives:
+
+\[
+X \sim \mathrm{Laplace}(\mu,b)
+\]
+
+The graph labels this distribution as having:
+
+\begin{itemize}
+    \item sharp central peak
+    \item fat, heavy tails
+\end{itemize}
+
+\subsection*{17.2 Objective Given in Lecture}
+
+The mission objective shown is:
+
+\[
+\text{Derive the Chernoff bound}
+\]
+
+\subsection*{17.3 Threshold Given}
+
+The lecture asks to set threshold:
+
+\[
+a = \mu + 3\sigma
+\]
+
+and reminds:
+
+\[
+\sigma = b\sqrt{2}
+\]
+
+Thus, substituting into the threshold:
+
+\[
+a = \mu + 3b\sqrt{2}
+\]
+
+\section*{18. Derivation Blueprint Given in Lecture}
+
+The last slide does not fully solve the Laplace example, but it provides the exact derivation structure.
+
+The lecture gives the following steps:
+
+\subsection*{Step 1: Compute the MGF}
+
+\[
+M_X(t)=E[e^{tX}]
+\]
+
+Instruction shown:
+
+\[
+\text{Find the MGF for Laplace}
+\]
+
+\subsection*{Step 2: Apply the Chernoff Inequality}
+
+\[
+P(X \ge a) \le e^{-ta} M_X(t)
+\]
+
+Instruction shown:
+
+\[
+\text{Substitute your MGF into the general bound}
+\]
+
+\subsection*{Step 3: Optimize}
+
+Instruction shown:
+
+\[
+\text{Take the derivative with respect to } t,\text{ set to 0, and solve for } t
+\]
+
+This gives the tightest possible bound.
+
+\subsection*{Step 4: Substitute and Finalize}
+
+Instruction shown:
+
+\[
+\text{Plug your optimal } t \text{ back into the Step 2 inequality}
+\]
+
+\section*{19. Solved Examples from the Lecture (Collected for Exam Use)}
+
+\subsection*{Example 1: Simulated Server Traffic}
+
+Given:
+
+\[
+X \sim \mathrm{Poisson}(50)
+\]
+
+threshold
+
+\[
+k = 60
+\]
+
+Need to study:
+
+\[
+P(X \ge 60)
+\]
+
+Observed in lecture:
+
+\begin{itemize}
+    \item 87 crashes in 1000 minutes
+    \item empirical crash rate \(= 8.7\%\)
+\end{itemize}
+
+Purpose:
+
+shows that average traffic may look safe but tail events still occur.
+
+\subsection*{Example 2: Markov Bound Illustration}
+
+At one threshold shown in lecture:
+
+\begin{itemize}
+    \item Exact tail \(=0.004\)
+    \item Markov \(=0.714\)
+\end{itemize}
+
+Conclusion:
+
+\[
+\text{Markov is }165\times\text{ too high.}
+\]
+
+\subsection*{Example 3: Chebyshev Bound Illustration}
+
+At one threshold shown in lecture:
+
+\begin{itemize}
+    \item Exact tail \(=0.004\)
+    \item Chebyshev \(=0.125\)
+\end{itemize}
+
+Conclusion:
+
+\[
+\text{Chebyshev is }29\times\text{ too high.}
+\]
+
+\subsection*{Example 4: Chernoff Comparison Illustration}
+
+At one threshold shown in lecture:
+
+\begin{itemize}
+    \item Exact tail \(=0.092\)
+    \item Chernoff \(=0.391\)
+\end{itemize}
+
+Conclusion:
+
+among the three, Chernoff is the tightest in the illustrated comparison.
+
+\subsection*{Example 5: Black Friday SLA Breach}
+
+Given:
+
+\[
+X \sim \mathrm{Poisson}(500)
+\]
+
+SLA threshold:
+
+\[
+k = 600
+\]
+
+Need to estimate:
+
+\[
+P(X > 600)
+\]
+
+Lecture comparison:
+
+\begin{itemize}
+    \item Exact risk: \(\sim 1.4\%\)
+    \item Chernoff: \(\sim 8.8\%\)
+    \item Chebyshev: \(\sim 20\%\)
+    \item Markov: \(\sim 90.9\%\)
+\end{itemize}
+
+Conclusion:
+
+looser bounds cause major over-estimation.
+
+\subsection*{Example 6: Waste Multiplier at \(\lambda=500\)}
+
+Lecture values:
+
+\begin{itemize}
+    \item Chernoff: \(10.7\times\) waste
+    \item Chebyshev: \(6,422\times\) waste
+    \item Markov: \(107,039\times\) waste
+\end{itemize}
+
+Conclusion:
+
+poor bounds lead to major financial over-provisioning.
+
+\section*{20. Final Summary for Exam Preparation}
+
+This lecture studies how to estimate rare-event probabilities of the form:
+
+\[
+P(X \ge k)
+\]
+
+in system reliability settings.
+
+The three bounds covered are:
+
+\subsection*{Markov}
+
+\[
+P(X \ge a) \le \frac{\mu}{a}
+\]
+
+\begin{itemize}
+    \item needs only mean
+    \item linear decay
+    \item loosest
+\end{itemize}
+
+\subsection*{Chebyshev}
+
+\[
+P(X \ge a) \le \frac{\sigma^2}{(a-\mu)^2}
+\]
+
+\begin{itemize}
+    \item needs mean and variance
+    \item polynomial decay
+    \item better than Markov
+\end{itemize}
+
+\subsection*{Chernoff}
+
+\[
+P(X \ge a) \le \min_{t>0} e^{-ta} M_X(t)
+\]
+
+\begin{itemize}
+    \item needs MGF
+    \item exponential decay
+    \item tightest among the three in the lecture examples
+\end{itemize}
+
+\end{document}
